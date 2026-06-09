@@ -1,0 +1,1732 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#07060a" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Nūr ad-Dhikr" />
+<link rel="manifest" href="manifest.json" />
+<link rel="apple-touch-icon" href="icon-192.png" />
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png" />
+<title>Nūr ad-Dhikr — نُور الذِّكْر</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+<style>
+  /* ============================================================
+     NŪR AD-DHIKR — fichier unique et autonome (v3)
+     Direction : enluminure de manuscrit. L'or est une dorure
+     (dégradés, filets fins). Le compteur est un misbaha : le halo
+     (nūr) croît à mesure que l'on s'approche de l'objectif.
+     ============================================================ */
+  :root{
+    --ink:#07060a; --ink-1:#0d0b11; --ink-2:#14111a;
+    --line:rgba(216,178,94,0.18);
+    --gold:#d8b25e; --gold-bright:#f3d488; --gold-deep:#9a7a36;
+    --cream:#f3ecdd; --cream-dim:rgba(243,236,221,0.56); --cream-faint:rgba(243,236,221,0.34);
+    --ok:#8fb98a;
+    --serif:'Cormorant Garamond', Georgia, serif;
+    --arab:'Amiri', 'Traditional Arabic', serif;
+    --ui:-apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    --gild:linear-gradient(145deg, var(--gold-bright) 0%, var(--gold) 42%, var(--gold-deep) 100%);
+    --maxw:540px;
+  }
+  *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body{ margin:0; height:100%; }
+  body{
+    background:radial-gradient(120% 80% at 50% -10%, #100c16 0%, var(--ink) 55%) fixed;
+    color:var(--cream); font-family:var(--ui);
+    overscroll-behavior:none; -webkit-font-smoothing:antialiased;
+  }
+  .app{ max-width:var(--maxw); margin:0 auto; min-height:100%;
+    display:flex; flex-direction:column; padding:env(safe-area-inset-top) 0 0; }
+
+  /* ---------- En-tête ---------- */
+  header{ text-align:center; padding:22px 22px 14px; }
+  .brand-ar{ font-family:var(--arab); font-size:34px; line-height:1;
+    background:var(--gild); -webkit-background-clip:text; background-clip:text;
+    -webkit-text-fill-color:transparent; color:var(--gold); }
+  .brand-fr{ font-family:var(--serif); font-size:15px; letter-spacing:.42em;
+    text-transform:uppercase; color:var(--cream-dim); margin-top:8px; padding-left:.42em; }
+  .rule{ height:1px; background:var(--line); margin:14px 22px 0; position:relative; }
+  .rule::before{ content:"۝"; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+    background:var(--ink); padding:0 10px; color:var(--gold-deep); font-family:var(--arab); font-size:14px; }
+  .dateline{ display:flex; justify-content:center; gap:14px; align-items:center;
+    font-size:12.5px; color:var(--cream-faint); margin-top:14px; letter-spacing:.04em; }
+  .dateline b{ color:var(--cream-dim); font-weight:500; }
+  .friday{ display:none; margin:14px 22px 0; padding:11px 16px;
+    border:1px solid var(--line); border-radius:12px;
+    background:linear-gradient(180deg, rgba(216,178,94,0.10), rgba(216,178,94,0.02));
+    text-align:center; font-family:var(--serif); font-size:16px; color:var(--gold-bright); }
+  .friday.on{ display:block; }
+  .friday small{ display:block; color:var(--cream-dim); font-family:var(--ui);
+    font-size:11.5px; letter-spacing:.05em; margin-top:3px; }
+
+  /* ---------- Zone des vues ---------- */
+  main{ flex:1; padding:18px 18px 110px; }
+  .view{ display:none; animation:fade .4s ease both; }
+  .view.active{ display:block; }
+  @keyframes fade{ from{ opacity:0; transform:translateY(6px);} to{ opacity:1; transform:none;} }
+  .eyebrow{ font-family:var(--serif); font-size:12.5px; letter-spacing:.34em; text-transform:uppercase;
+    color:var(--gold-deep); padding-left:.34em; margin:4px 4px 14px; }
+
+  /* ---------- Tableau de bord ---------- */
+  .stat-strip{ display:flex; gap:10px; margin-bottom:18px; }
+  .stat{ flex:1; border:1px solid var(--line); border-radius:14px; padding:14px 12px; text-align:center;
+    background:linear-gradient(180deg, var(--ink-1), rgba(20,17,26,0.4)); }
+  .stat .num{ font-family:var(--serif); font-size:30px; color:var(--gold-bright); line-height:1; }
+  .stat .lab{ font-size:11px; color:var(--cream-faint); letter-spacing:.06em; margin-top:7px; }
+  .prog{ border:1px solid var(--line); border-radius:14px; padding:15px 16px; margin-bottom:11px;
+    background:var(--ink-1); cursor:pointer; transition:border-color .25s; }
+  .prog:active{ border-color:var(--gold-deep); }
+  .prog-head{ display:flex; justify-content:space-between; align-items:baseline; gap:10px; }
+  .prog-name{ font-family:var(--serif); font-size:19px; color:var(--cream); }
+  .prog-ar{ font-family:var(--arab); font-size:18px; color:var(--gold); }
+  .prog-count{ font-size:13px; color:var(--cream-dim); margin-top:3px; font-variant-numeric:tabular-nums; }
+  .prog-count b{ color:var(--gold-bright); font-weight:600; }
+  .bar{ height:5px; border-radius:4px; background:rgba(243,236,221,0.08); margin-top:11px; overflow:hidden; }
+  .bar > i{ display:block; height:100%; border-radius:4px; background:var(--gild); width:0; transition:width .5s cubic-bezier(.22,1,.36,1); }
+  .prog.done .bar > i{ box-shadow:0 0 14px rgba(243,212,136,0.6); }
+  .prog.done .prog-count b{ color:var(--ok); }
+
+  /* ---------- Compteur (le misbaha) ---------- */
+  .picker{ display:flex; gap:8px; overflow-x:auto; padding:2px 2px 14px; scrollbar-width:none; }
+  .picker::-webkit-scrollbar{ display:none; }
+  .chip{ flex:0 0 auto; padding:8px 15px; border-radius:999px; border:1px solid var(--line);
+    background:transparent; color:var(--cream-dim); font-family:var(--serif); font-size:15px;
+    cursor:pointer; transition:.2s; white-space:nowrap; }
+  .chip.sel{ color:var(--ink); background:var(--gild); border-color:transparent; font-weight:600; }
+  .counter-wrap{ display:flex; flex-direction:column; align-items:center; padding-top:6px; }
+  .phrase-ar{ font-family:var(--arab); font-size:30px; color:var(--gold-bright); text-align:center; line-height:1.7; min-height:46px; }
+  .phrase-ph{ font-style:italic; font-family:var(--serif); font-size:16px; color:var(--cream-dim); text-align:center; margin-top:6px; }
+  .dial{ position:relative; width:268px; height:268px; margin:22px auto 6px; display:grid; place-items:center; user-select:none; }
+  .dial svg{ position:absolute; inset:0; transform:rotate(-90deg); }
+  .ring-bg{ fill:none; stroke:rgba(243,236,221,0.07); stroke-width:6; }
+  .ring-fg{ fill:none; stroke:url(#gild); stroke-width:6; stroke-linecap:round; transition:stroke-dashoffset .45s cubic-bezier(.22,1,.36,1); }
+  .tap{ width:212px; height:212px; border-radius:50%; border:1px solid var(--line);
+    background:radial-gradient(circle at 50% 38%, #181320, var(--ink-1) 70%);
+    display:grid; place-items:center; cursor:pointer; position:relative; z-index:2; transition:transform .08s ease; }
+  .tap:active{ transform:scale(.965); }
+  .glow{ position:absolute; inset:-6%; border-radius:50%; z-index:1; pointer-events:none;
+    background:radial-gradient(circle, rgba(243,212,136,0.16), transparent 62%); opacity:.15; transition:opacity .5s; }
+  .count{ font-family:var(--serif); font-size:74px; font-weight:500; color:var(--cream); line-height:1; font-variant-numeric:tabular-nums; }
+  .goal{ font-size:14px; color:var(--cream-faint); margin-top:6px; letter-spacing:.05em; }
+  .goal b{ color:var(--gold); font-weight:600; }
+  .tap.done{ border-color:var(--gold); }
+  .tap.done .count{ color:var(--gold-bright); }
+  .ctrls{ display:flex; gap:12px; margin-top:18px; }
+  .btn{ padding:10px 20px; border-radius:999px; border:1px solid var(--line); background:transparent;
+    color:var(--cream-dim); font-family:var(--ui); font-size:13.5px; letter-spacing:.04em; cursor:pointer; transition:.2s; }
+  .btn:active{ border-color:var(--gold-deep); color:var(--cream); }
+  .hint{ font-size:11.5px; color:var(--cream-faint); margin-top:16px; text-align:center; letter-spacing:.03em; }
+  .hint.celebrate{ color:var(--ok); }
+
+  /* ---------- Portes : menu ---------- */
+  .portes{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .porte{ text-align:center; border:1px solid var(--line); border-radius:16px; padding:18px 12px;
+    background:linear-gradient(180deg, var(--ink-1), rgba(20,17,26,0.4)); cursor:pointer;
+    display:flex; flex-direction:column; align-items:center; gap:7px; transition:.2s; }
+  .porte:active{ border-color:var(--gold-deep); transform:scale(.98); }
+  .porte:first-child{ grid-column:1 / -1; }
+  .porte .p-ic{ font-size:28px; line-height:1; }
+  .porte .p-fr{ font-family:var(--serif); font-size:16.5px; color:var(--cream); line-height:1.25; }
+  .porte .p-ar{ font-family:var(--arab); font-size:17px; color:var(--gold); }
+  .porte .p-meta{ font-size:10px; letter-spacing:.1em; color:var(--cream-faint); text-transform:uppercase; margin-top:1px; }
+  .porte.soon{ opacity:.66; }
+  .porte.soon .p-meta{ color:var(--gold-deep); }
+
+  /* ---------- Portes : détail ---------- */
+  .back{ display:inline-flex; align-items:center; gap:7px; background:transparent; border:1px solid var(--line);
+    color:var(--cream-dim); font-family:var(--ui); font-size:13px; padding:8px 15px; border-radius:999px;
+    cursor:pointer; margin-bottom:8px; transition:.2s; }
+  .back:active{ border-color:var(--gold-deep); color:var(--cream); }
+  .detail-head{ text-align:center; padding:8px 0 4px; }
+  .detail-head .dh-ic{ font-size:30px; line-height:1; }
+  .detail-head .dh-ar{ font-family:var(--arab); font-size:24px; color:var(--gold); margin-top:8px; }
+  .detail-head .dh-fr{ font-family:var(--serif); font-size:16px; letter-spacing:.05em; color:var(--cream-dim); margin-top:3px; }
+  .detail-head .dh-rule{ height:1px; background:var(--line); margin:14px auto 4px; max-width:120px; }
+
+  .moment{ border:1px solid var(--line); border-radius:16px; margin-bottom:18px; overflow:hidden;
+    background:linear-gradient(180deg, rgba(216,178,94,0.07), rgba(20,17,26,0.5)); }
+  .moment .mtitle{ font-family:var(--serif); font-size:20px; color:var(--gold-bright); padding:15px 18px 0; text-align:center; }
+  .kind{ font-family:var(--serif); font-size:12px; letter-spacing:.28em; text-transform:uppercase; color:var(--gold-deep); margin:18px 4px 9px; }
+  .card{ border:1px solid var(--line); border-radius:16px; padding:20px 18px; margin-bottom:14px; background:var(--ink-1); position:relative; }
+  .card .note{ font-family:var(--serif); font-style:italic; font-size:14px; color:var(--gold); text-align:center; margin-bottom:12px; }
+  .card .ar{ font-family:var(--arab); font-size:25px; line-height:2; color:var(--cream); text-align:center; direction:rtl; }
+  .card .ph{ font-style:italic; font-family:var(--serif); font-size:16px; color:var(--cream-dim); text-align:center; margin-top:14px; line-height:1.6; }
+  .card .fr{ font-size:14.5px; line-height:1.65; color:var(--cream); text-align:center; margin-top:14px; }
+  .card .src{ display:block; text-align:center; margin-top:16px; padding-top:13px; border-top:1px solid var(--line);
+    font-family:var(--serif); font-size:12.5px; letter-spacing:.13em; text-transform:uppercase; color:var(--gold-deep); }
+  .soon-box{ text-align:center; padding:48px 20px; color:var(--cream-dim); font-family:var(--serif); font-size:18px; line-height:1.6; }
+  .soon-box .ar{ font-family:var(--arab); font-size:22px; color:var(--gold-deep); display:block; margin-bottom:14px; }
+  .loadbox{ text-align:center; padding:60px 20px; color:var(--cream-dim); font-family:var(--serif); font-size:17px; }
+
+  /* ---------- Onglets ---------- */
+  nav{ position:fixed; left:0; right:0; bottom:0; z-index:20; max-width:var(--maxw); margin:0 auto;
+    display:flex; background:rgba(7,6,10,0.92); backdrop-filter:blur(14px);
+    border-top:1px solid var(--line); padding:8px 8px calc(8px + env(safe-area-inset-bottom)); }
+  .tab{ flex:1; background:none; border:0; cursor:pointer; padding:8px 4px; color:var(--cream-faint); transition:.2s; }
+  .tab .ic{ font-family:var(--arab); font-size:21px; line-height:1; display:block; }
+  .tab .tl{ font-size:10px; letter-spacing:.02em; margin-top:5px; display:block; line-height:1.18; }
+
+  /* ---------- En-tête de l'onglet « Les Portes du Rappel » ---------- */
+  .doors-header{ text-align:center; margin:2px 4px 20px; }
+  .doors-ar{ font-family:var(--arab); font-size:clamp(30px, 9vw, 38px); line-height:1.35;
+    background:var(--gild); -webkit-background-clip:text; background-clip:text;
+    -webkit-text-fill-color:transparent; color:var(--gold); }
+  .doors-title{ font-family:var(--serif); font-size:12.5px; letter-spacing:.34em; text-transform:uppercase;
+    color:var(--gold-deep); margin-top:9px; padding-left:.34em; }
+  .tab.sel{ color:var(--gold-bright); }
+  .tab .ic svg{ width:21px; height:21px; vertical-align:middle; display:inline-block; }
+
+  /* ---------- Rappels ---------- */
+  .notif-banner{ display:flex; align-items:center; gap:12px; border:1px solid var(--line); border-radius:14px;
+    padding:13px 15px; margin-bottom:16px; background:linear-gradient(180deg, rgba(216,178,94,0.08), rgba(20,17,26,0.4)); }
+  .notif-banner .nb-txt{ flex:1; font-size:12.5px; color:var(--cream-dim); line-height:1.45; }
+  .notif-banner .nb-txt b{ color:var(--cream); font-weight:600; }
+  .notif-on{ font-size:12.5px; color:var(--ok); }
+  .btn-gold{ flex:0 0 auto; padding:9px 16px; border-radius:999px; border:none; background:var(--gild); color:var(--ink);
+    font-family:var(--ui); font-size:13px; font-weight:600; letter-spacing:.02em; cursor:pointer; }
+
+  .rem-form{ border:1px solid var(--line); border-radius:16px; padding:16px; margin-bottom:22px; background:var(--ink-1);
+    display:grid; gap:12px; }
+  .rem-form .row{ display:grid; gap:6px; }
+  .rem-form label{ font-family:var(--serif); font-size:11.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--gold-deep); }
+  .field{ width:100%; padding:11px 13px; border:1px solid var(--line); border-radius:11px; background:#100d12;
+    color:var(--cream); font-family:var(--ui); font-size:15px; color-scheme:dark; }
+  .field:focus{ outline:none; border-color:var(--gold-deep); }
+  select.field{ -webkit-appearance:none; appearance:none;
+    background-image:linear-gradient(45deg,transparent 50%,var(--gold) 50%),linear-gradient(135deg,var(--gold) 50%,transparent 50%);
+    background-position:calc(100% - 18px) 19px, calc(100% - 12px) 19px; background-size:6px 6px,6px 6px; background-repeat:no-repeat; }
+  .rem-add{ width:100%; padding:13px; border-radius:11px; border:none; background:var(--gild); color:var(--ink);
+    font-family:var(--ui); font-size:14.5px; font-weight:600; letter-spacing:.03em; cursor:pointer; margin-top:2px; }
+  .rem-add:active{ transform:scale(.99); }
+
+  .rem{ display:flex; align-items:center; gap:14px; border:1px solid var(--line); border-radius:14px;
+    padding:13px 15px; margin-bottom:10px; background:var(--ink-1); }
+  .rem .rt{ font-family:var(--serif); font-size:27px; color:var(--gold-bright); line-height:1; font-variant-numeric:tabular-nums; min-width:66px; }
+  .rem .rl{ flex:1; min-width:0; }
+  .rem .rl .rl-fr{ font-family:var(--serif); font-size:17px; color:var(--cream); line-height:1.2; }
+  .rem .rl .rl-ar{ font-family:var(--arab); font-size:16px; color:var(--gold); margin-top:2px; }
+  .rem .rx{ flex:0 0 auto; width:34px; height:34px; border-radius:50%; border:1px solid var(--line); background:transparent;
+    color:var(--cream-dim); font-size:16px; cursor:pointer; transition:.2s; }
+  .rem .rx:active{ border-color:var(--gold-deep); color:var(--cream); }
+  .rem-empty{ text-align:center; padding:34px 18px; color:var(--cream-faint); font-family:var(--serif); font-size:16px; }
+
+  /* ---------- Modale de rappel ---------- */
+  .modal-ov{ position:fixed; inset:0; z-index:50; background:rgba(7,6,10,0.80); backdrop-filter:blur(7px);
+    display:none; place-items:center; padding:26px; }
+  .modal-ov.on{ display:grid; animation:fade .3s ease both; }
+  .modal{ max-width:380px; width:100%; border:1px solid var(--gold); border-radius:22px; text-align:center;
+    background:linear-gradient(180deg, #16121d, var(--ink-1)); padding:30px 26px; box-shadow:0 0 50px rgba(243,212,136,0.18); }
+  .modal .m-ic{ color:var(--gold-bright); }
+  .modal .m-ic svg{ width:40px; height:40px; }
+  .modal .m-t{ font-family:var(--serif); font-size:15px; letter-spacing:.3em; text-transform:uppercase; color:var(--gold-deep); margin-top:12px; }
+  .modal .m-fr{ font-family:var(--serif); font-size:25px; color:var(--cream); margin-top:8px; line-height:1.3; }
+  .modal .m-ar{ font-family:var(--arab); font-size:24px; color:var(--gold-bright); margin-top:14px; line-height:1.8; }
+  .modal .m-btn{ margin-top:22px; padding:12px 30px; border-radius:999px; border:none; background:var(--gild);
+    color:var(--ink); font-family:var(--ui); font-size:14.5px; font-weight:600; cursor:pointer; }
+
+  /* ---------- Historique / Bilans ---------- */
+  .hist-close{ display:flex; align-items:center; gap:12px; border:1px solid var(--line); border-radius:14px;
+    padding:13px 15px; margin-bottom:18px; background:linear-gradient(180deg, rgba(216,178,94,0.08), rgba(20,17,26,0.4)); }
+  .hist-close .hc-txt{ flex:1; font-size:12.5px; color:var(--cream-dim); line-height:1.45; }
+  .date-form{ border:1px solid var(--line); border-radius:16px; padding:16px; margin-bottom:20px; background:var(--ink-1); display:grid; gap:12px; }
+  .date-row{ display:flex; gap:10px; }
+  .date-row .row{ flex:1; display:grid; gap:6px; min-width:0; }
+  .date-row label{ font-family:var(--serif); font-size:11.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--gold-deep); }
+  .calc-btn{ width:100%; padding:13px; border-radius:11px; border:none; background:var(--gild); color:var(--ink);
+    font-family:var(--ui); font-size:14.5px; font-weight:600; letter-spacing:.03em; cursor:pointer; }
+  .calc-btn:active{ transform:scale(.99); }
+
+  .bilan-wrap{ border:1px solid var(--line); border-radius:14px; overflow:hidden; background:var(--ink-1); }
+  table.bilan{ width:100%; border-collapse:collapse; }
+  .bilan th, .bilan td{ padding:13px 15px; border-bottom:1px solid var(--line); }
+  .bilan thead th{ font-family:var(--serif); font-size:11.5px; letter-spacing:.16em; text-transform:uppercase;
+    color:var(--gold-deep); background:rgba(20,17,26,0.6); text-align:left; }
+  .bilan thead th.val, .bilan td.val{ text-align:right; }
+  .bilan .b-fr{ font-family:var(--serif); font-size:17px; color:var(--cream); line-height:1.2; }
+  .bilan .b-ar{ font-family:var(--arab); font-size:15px; color:var(--gold); margin-top:1px; }
+  .bilan td.val{ font-family:var(--serif); font-size:20px; color:var(--gold-bright); font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .bilan tbody tr:last-child td{ border-bottom:none; }
+  .bilan tfoot td{ border-top:1px solid var(--gold-deep); border-bottom:none; padding:14px 15px; font-family:var(--serif); color:var(--cream); }
+  .bilan tfoot td.val{ font-size:21px; color:var(--gold-bright); }
+  .bilan tfoot .tf-lab{ font-size:13px; letter-spacing:.12em; text-transform:uppercase; color:var(--cream-dim); }
+  .bilan-meta{ text-align:center; font-size:12px; color:var(--cream-faint); margin-top:12px; letter-spacing:.04em; }
+
+  @media (prefers-reduced-motion: reduce){ *{ animation:none !important; transition:none !important; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand-ar">نُور الذِّكْر</div>
+    <div class="brand-fr">Nūr ad-Dhikr</div>
+    <div class="rule"></div>
+    <div class="dateline">
+      <span id="d-greg"></span><span style="color:var(--gold-deep)">•</span><span><b id="d-hijri"></b></span>
+    </div>
+    <div class="friday" id="friday">
+      Vendredi béni
+      <small>Les objectifs d'Istighfâr et de prière sur le Prophète ﷺ sont doublés</small>
+    </div>
+  </header>
+
+  <main>
+    <section class="view active" id="view-dashboard">
+      <div class="eyebrow">Tableau de bord</div>
+      <div class="stat-strip">
+        <div class="stat"><div class="num" id="s-total">0</div><div class="lab">Rappels aujourd'hui</div></div>
+        <div class="stat"><div class="num" id="s-done">0</div><div class="lab">Objectifs atteints</div></div>
+      </div>
+      <div id="dash-list"></div>
+    </section>
+
+    <section class="view" id="view-counter">
+      <div class="eyebrow">Compteur</div>
+      <div class="picker" id="picker"></div>
+      <div class="counter-wrap">
+        <div class="phrase-ar" id="c-ar"></div>
+        <div class="phrase-ph" id="c-ph"></div>
+        <div class="dial">
+          <div class="glow" id="glow"></div>
+          <svg viewBox="0 0 120 120">
+            <defs>
+              <linearGradient id="gild" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#f3d488"/><stop offset=".5" stop-color="#d8b25e"/><stop offset="1" stop-color="#9a7a36"/>
+              </linearGradient>
+            </defs>
+            <circle class="ring-bg" cx="60" cy="60" r="54"/>
+            <circle class="ring-fg" id="ring" cx="60" cy="60" r="54" stroke-dasharray="339.29" stroke-dashoffset="339.29"/>
+          </svg>
+          <button class="tap" id="tap" aria-label="Compter un rappel">
+            <div style="text-align:center">
+              <div class="count" id="c-count">0</div>
+              <div class="goal">sur <b id="c-goal">0</b></div>
+            </div>
+          </button>
+        </div>
+        <div class="ctrls">
+          <button class="btn" id="btn-undo">Annuler</button>
+          <button class="btn" id="btn-reset">Réinitialiser</button>
+        </div>
+        <div class="hint" id="hint">Touchez le cercle pour compter.</div>
+      </div>
+    </section>
+
+    <section class="view" id="view-doors">
+      <div class="doors-header">
+        <div class="doors-ar">أَبْوَابُ الذِّكْرِ</div>
+        <div class="doors-title" id="doors-eyebrow">Les Portes du Rappel</div>
+      </div>
+      <div id="doors-body"></div>
+    </section>
+
+    <section class="view" id="view-reminders">
+      <div class="eyebrow">Rappels</div>
+
+      <div class="notif-banner" id="notif-banner"></div>
+
+      <div class="rem-form">
+        <div class="row">
+          <label for="rem-time">Heure</label>
+          <input type="time" id="rem-time" class="field" value="20:00" />
+        </div>
+        <div class="row">
+          <label for="rem-type">Type de dhikr</label>
+          <select id="rem-type" class="field"></select>
+        </div>
+        <div class="row" id="rem-custom-row" style="display:none">
+          <label for="rem-custom">Nom personnalisé</label>
+          <input type="text" id="rem-custom" class="field" placeholder="Ex : Lecture du Coran" maxlength="60" />
+        </div>
+        <button class="rem-add" id="rem-add">Ajouter le rappel</button>
+      </div>
+
+      <div id="rem-list"></div>
+    </section>
+
+    <section class="view" id="view-history">
+      <div class="eyebrow">Historique</div>
+
+      <div class="hist-close">
+        <span class="hc-txt">Les totaux du jour sont archivés automatiquement à minuit. Vous pouvez aussi clôturer la journée dès maintenant.</span>
+        <button class="btn-gold" id="close-day">Clôturer</button>
+      </div>
+
+      <div class="date-form">
+        <div class="date-row">
+          <div class="row"><label for="hist-start">Date de début</label><input type="date" id="hist-start" class="field" /></div>
+          <div class="row"><label for="hist-end">Date de fin</label><input type="date" id="hist-end" class="field" /></div>
+        </div>
+        <button class="calc-btn" id="calc-btn">Calculer le bilan</button>
+      </div>
+
+      <div id="bilan-out"></div>
+    </section>
+  </main>
+
+  <nav>
+    <button class="tab sel" data-view="dashboard"><span class="ic">☷</span><span class="tl">Tableau</span></button>
+    <button class="tab" data-view="counter"><span class="ic">۞</span><span class="tl">Compteur</span></button>
+    <button class="tab" data-view="doors"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V8a7 7 0 0 1 14 0v13"/><path d="M3 21h18"/><path d="M14 13.4h.01"/></svg></span><span class="tl">Les Portes du Rappel</span></button>
+    <button class="tab" data-view="reminders"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></span><span class="tl">Rappels</span></button>
+    <button class="tab" data-view="history"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect x="7" y="11" width="3" height="6" rx="0.5"/><rect x="12" y="7" width="3" height="10" rx="0.5"/><rect x="17" y="4" width="3" height="13" rx="0.5"/></svg></span><span class="tl">Historique</span></button>
+  </nav>
+
+  <div class="modal-ov" id="modal-ov">
+    <div class="modal">
+      <div class="m-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></div>
+      <div class="m-t">C'est l'heure du dhikr</div>
+      <div class="m-fr" id="modal-fr"></div>
+      <div class="m-ar" id="modal-ar"></div>
+      <button class="m-btn" id="modal-close">Qu'Allah l'agrée</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     BASE DE DONNÉES TEXTUELLE (embarquée — aucun fichier externe)
+     Ordre d'affichage : Français · Phonétique · Arabe · Source
+     ============================================================ -->
+<script type="application/json" id="dhikr-data">
+{
+  "meta": {
+    "name": "Nūr ad-Dhikr",
+    "name_ar": "نُور الذِّكْر",
+    "version": "3.0.0",
+    "note": "Vérifiez les textes, la translittération et les sources auprès d'une personne de science avant publication."
+  },
+  "counters": [
+    { "id": "istighfar",  "name_fr": "Istighfâr",                "name_ar": "اِسْتِغْفَار",        "phrase_ar": "أَسْتَغْفِرُ اللَّهَ",                          "phrase_ph": "Astaghfiru-Llāh",                                  "phrase_fr": "Je demande pardon à Allah",                         "baseGoal": 2000, "fridayGoal": 4000 },
+    { "id": "salat_nabi", "name_fr": "Prière sur le Prophète ﷺ", "name_ar": "الصَّلَاة عَلَى النَّبِيّ", "phrase_ar": "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّد", "phrase_ph": "Allāhumma ṣalli 'alā Muḥammadin wa 'alā āli Muḥammad", "phrase_fr": "Ô Allah, prie sur Muhammad et sur sa famille",      "baseGoal": 500,  "fridayGoal": 1000 },
+    { "id": "tahlil",     "name_fr": "Tahlîl",                   "name_ar": "تَهْلِيل",           "phrase_ar": "لَا إِلَٰهَ إِلَّا اللَّهُ",                       "phrase_ph": "Lā ilāha illa-Llāh",                               "phrase_fr": "Il n'y a de divinité digne d'adoration qu'Allah",   "baseGoal": 500,  "fridayGoal": 500 },
+    { "id": "tasbih",     "name_fr": "Tasbîh",                   "name_ar": "تَسْبِيح",           "phrase_ar": "سُبْحَانَ اللَّهِ",                              "phrase_ph": "Subḥāna-Llāh",                                     "phrase_fr": "Gloire à Allah",                                    "baseGoal": 500,  "fridayGoal": 500 },
+    { "id": "tahmid",     "name_fr": "Taḥmîd",                   "name_ar": "تَحْمِيد",           "phrase_ar": "الْحَمْدُ لِلَّهِ",                              "phrase_ph": "Al-ḥamdu li-Llāh",                                 "phrase_fr": "Louange à Allah",                                   "baseGoal": 500,  "fridayGoal": 500 },
+    { "id": "takbir",     "name_fr": "Takbîr",                   "name_ar": "تَكْبِير",           "phrase_ar": "اللَّهُ أَكْبَرُ",                              "phrase_ph": "Allāhu akbar",                                     "phrase_fr": "Allah est le plus grand",                           "baseGoal": 500,  "fridayGoal": 500 },
+    { "id": "tahlil_complet", "name_fr": "Tahlîl complet", "name_ar": "تَهْلِيل كَامِل", "phrase_ar": "لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ", "phrase_ph": "Lā ilāha illa-Llāhu waḥdahū lā sharīka lah, lahu-l-mulku wa lahu-l-ḥamdu wa Huwa 'alā kulli shay'in Qadīr.", "phrase_fr": "Il n'y a de divinité qu'Allah, Seul, sans associé ; à Lui la royauté, à Lui la louange, et Il est Capable de toute chose", "baseGoal": 100,  "fridayGoal": 100 }
+  ],
+  "portes": [
+    { "icon": "🌌", "fr": "Les Moments d'Exaucement",            "ar": "أَوْقَات الإِجَابَة",        "source": "moments_exaucement" },
+    { "icon": "🤲", "fr": "L'Art et la Manière d'Invoquer Allah", "ar": "آدَاب الدُّعَاء",          "source": "maniere_invoquer" },
+    { "icon": "📿", "fr": "L'Istighfâr",                          "ar": "الاِسْتِغْفَار",           "source": "istighfar" },
+    { "icon": "☝️", "fr": "L'Unicité",                            "ar": "التَّوْحِيد",              "source": "unicite" },
+    { "icon": "☀️", "fr": "La Gratitude",                         "ar": "الحَمْد",                 "source": "gratitude" },
+    { "icon": "🪐", "fr": "La Glorification et la Grandeur",      "ar": "التَّسْبِيح وَالتَّكْبِير",   "source": "glorification_grandeur" },
+    { "icon": "✉️", "fr": "La Prière sur le Prophète ﷺ",          "ar": "الصَّلَاة عَلَى النَّبِيّ",   "source": "salat_nabi" }
+  ],
+  "invitation_moments": [
+    {
+      "title": "Le dernier tiers de la nuit",
+      "fr": "Notre Seigneur descend chaque nuit au ciel de la terre au tiers restant de la nuit. Il dit : Qui M'invoque que Je l'exauce ? Qui Me demande que Je lui donne ? Qui implore Mon pardon que Je lui pardonne ?",
+      "ph": "Yanzilu Rabbunā tabāraka wa ta'ālā kulla laylatin ilā samā'i-d-dunyā hīna yabqā thuluthu-l-layli-l-ākhir. Yaqūlu : Man yad'ūnī fa-astajība lah ? Man yas'alunī fa-u'ṭiyah ? Man yastaghfirunī fa-aghfira lah ?",
+      "ar": "يَنْزِلُ رَبُّنَا تَبَارَكَ وَتَعَالَى كُلَّ لَيْلَةٍ إِلَى سَمَاءِ الدُّنْيَا حِينَ يَبْقَى ثُلُثُ اللَّيْلِ الآخِرُ يَقُولُ: مَنْ يَدْعُونِي فَأَسْتَجِيبَ لَهُ مَنْ يَسْأَلُنِي فَأُعْطِيَهُ مَنْ يَسْتَغْفِرُنِي فَأَغْفِرَ لَهُ",
+      "source": "Sahih al-Bukhari n°1145, Sahih Muslim n°758"
+    }
+  ],
+  "categories": {
+    "moments_exaucement": {
+      "title_fr": "Les Moments d'Exaucement",
+      "title_ar": "أَوْقَات الإِجَابَة",
+      "verses": [
+        {
+          "fr": "Et quand Mes serviteurs t'interrogent sur Moi... alors Je suis tout proche : Je réponds à l'appel de celui qui M'invoque quand il M'invoque.",
+          "ph": "Wa idhā sa'alaka 'ibādī 'annī fa-innī Qarīb, ujību da'wata-d-dā'i idhā da'ān.",
+          "ar": "وَإِذَا سَأَلَكَ عِبَادِي عَنِّي فَإِنِّي قَرِيبٌ ۖ أُجِيبُ دَعْوَةَ الدَّاعِ إِذَا دَعَانِ",
+          "source": "Coran, Sourate Al-Baqarah 2:186"
+        },
+        {
+          "fr": "Invoquez votre Seigneur en toute humilité et en secret. Certes, Il n'aime pas les transgresseurs.",
+          "ph": "Ud'ū Rabbakum taḍarru'an wa khufyah, innahū lā yuḥibbu-l-mu'tadīn.",
+          "ar": "ادْعُوا رَبَّكُمْ تَضَرُّعًا وَخُفْيَةً ۚ إِنَّهُ لَا يُحِبُّ الْمُعْتَدِينَ",
+          "source": "Coran, Sourate Al-A'raf 7:55"
+        },
+        {
+          "fr": "Et votre Seigneur dit : 'Invoquez-Moi, Je vous répondrai.'",
+          "ph": "Wa qāla Rabbukumu-d'ūnī astajib lakum.",
+          "ar": "وَقَالَ رَبُّكُمُ ادْعُونِي أَسْتَجِبْ لَكُمْ",
+          "source": "Coran, Sourate Ghafir 40:60"
+        },
+        {
+          "fr": "Ils concouraient au bien et Nous invoquaient par amour et par crainte. Et ils étaient humbles devant Nous.",
+          "ph": "Innahum kānū yusāri'ūna fī-l-khayrāti wa yad'ūnanā raghaban wa rahabā, wa kānū lanā khāshi'īn.",
+          "ar": "إِنَّهُمْ كَانُوا يُسَارِعُونَ فِي الْخَيْرَاتِ وَيَدْعُونَنَا رَغَبًا وَرَهَبًا ۖ وَكَانُوا لَنَا خَاشِعِينَ",
+          "source": "Coran, Sourate Al-Anbiya 21:90"
+        },
+        {
+          "fr": "N'est-ce pas Lui qui répond à l'angoissé quand il L'invoque, et qui enlève le mal ?",
+          "ph": "Am-man yujību-l-muḍṭarra idhā da'āhu wa yakshifu-s-sū'...",
+          "ar": "أَمَّن يُجِيبُ الْمُضْطَرَّ إِذَا دَعَاهُ وَيَكْشِفُ السُّوءَ",
+          "source": "Coran, Sourate An-Naml 27:62"
+        },
+        {
+          "fr": "Invoquez-Le avec crainte et espoir, car la miséricorde d'Allah est proche des bienfaisants.",
+          "ph": "Wa-d'ūhu khawfan wa ṭama'ā, inna raḥmata-Llāhi qarībun mina-l-muḥsinīn.",
+          "ar": "وَادْعُوهُ خَوْفًا وَطَمَعًا ۚ إِنَّ رَحْمَتَ اللَّهِ قَرِيبٌ مِّنَ الْمُحْسِنِينَ",
+          "source": "Coran, Sourate Al-A'raf 7:56"
+        },
+        {
+          "fr": "Invoque ton Seigneur en ton forum intérieur, en humilité et crainte, à mi-voix, le matin et le soir, et ne sois pas du nombre des insouciants.",
+          "ph": "Wa-dhkur Rabbaka fī nafsika taḍarru'an wa khīfatan wa dūna-l-jahri mina-l-qawli bi-l-ghuduwwi wa-l-āṣāli wa lā takun mina-l-ghāfilīn.",
+          "ar": "وَاذْكُر رَّبَّكَ فِي نَفْسِكَ تَضَرُّعًا وَخِيفَةً وَدُونَ الْجَهْرِ مِنَ الْقَوْلِ بِالْغُدُوِّ وَالْآصَالِ وَلَا تَكُن مِّنَ الْغَافِلِينَ",
+          "source": "Coran, Sourate Al-A'raf 7:205"
+        },
+        {
+          "fr": "Ceux qui se repentent, qui adorent, qui louent, qui parcourent la terre, qui s'inclinent, qui se prosternent, qui ordonnent le convenable et interdisent le blâmable...",
+          "ph": "At-tā'ibūna-l-'ābidūna-l-ḥāmidūna-s-sā'iḥūna-r-rāki'ūna-s-sājidūn...",
+          "ar": "التَّائِبُونَ الْعَابِدُونَ الْحَامِدُونَ السَّائِحُونَ الرَّاكِعُونَ السَّاجِدُونَ",
+          "source": "Coran, Sourate At-Tawbah 9:112"
+        },
+        {
+          "fr": "Et prosterne-toi et rapproche-toi.",
+          "ph": "Wa-sjud wa-qtarib.",
+          "ar": "وَاسْجُدْ وَاقْتَرِب",
+          "source": "Coran, Sourate Al-'Alaq 96:19"
+        },
+        {
+          "fr": "Leur flancs se détachent des lits, pour invoquer leur Seigneur, par crainte et espoir.",
+          "ph": "Tatajāfā junūbuhum 'ani-l-maḍāji'i yad'ūna Rabbahum khawfan wa ṭama'ā...",
+          "ar": "تَتَجَافَىٰ جُنُوبُهُمْ عَنِ الْمَضَاجِعِ يَدْعُونَ رَبَّهُمْ خَوْفًا وَطَمَعًا",
+          "source": "Coran, Sourate As-Sajdah 32:16"
+        }
+      ],
+      "hadiths": [
+        {
+          "fr": "Notre Seigneur descend chaque nuit au ciel de la terre au moment où il ne reste que le dernier tiers de la nuit. Il dit : 'Qui M'invoque que Je l'exauce ? Qui Me demande que Je lui donne ? Qui implore Mon pardon que Je lui pardonne ?'",
+          "ph": "Yanzilu Rabbunā kullaylatin ilā samā'i-d-duniyā ḥīna yabqā thuluthu-l-layli-l-ākhir...",
+          "ar": "يَنْزِلُ رَبُّنَا تَبَارَكَ وَتَعَالَى كُلَّ لَيْلَةٍ إِلَى سَمَاءِ الدُّنْيَا حِينَ يَبْقَى ثُلُثُ اللَّيْلِ الْآخِرُ يَقُولُ: مَنْ يَدْعُونِي فَأَسْتَجِيبَ لَهُ مَنْ يَسْأَلُنِي فَأُعْطِيَهُ مَنْ يَسْتَغْفِرُنِي فَأَغْفِرَ لَهُ",
+          "source": "Sahih al-Bukhari n°1145, Sahih Muslim n°758"
+        },
+        {
+          "fr": "En ce jour de vendredi, il y a une heure durant laquelle aucun serviteur musulman qui se tient debout pour prier et demande une chose à Allah, sans qu'Il ne lui accorde. Et il fit un geste de la main pour indiquer la brièveté de ce moment.",
+          "ph": "Inna fī-l-jummu'ati la-sā'atan, lā yuwāfiquhā 'abdun muslimun wa huwa qā'imun yuṣallī...",
+          "ar": "إِنَّ فِي الْجُمُعَةِ لَسَاعَةً، لَا يُوَافِقُهَا عَبْدٌ مُسْلِمٌ، وَهُوَ قَائِمٌ يُصَلِّي، يَسْأَلُ اللَّهَ تَعَالَى شَيْئًا إِلَّا أَعْطَاهُ إِيَّاهُ وَأَشَارَ بِيَدِهِ يُقَلِّلُهَا",
+          "source": "Sahih al-Bukhari n°935, Sahih Muslim n°852"
+        },
+        {
+          "fr": "L'invocation entre l'Adhan et l'Iqama n'est pas rejetée.",
+          "ph": "Ad-du'ā'u bayna-l-adhāni wa-l-iqāmati lā yuradd.",
+          "ar": "الدُّعَاءُ بَيْنَ الْأَذَانِ وَالْإِقَامَةِ لَا يُرَدُّ",
+          "source": "Sunan at-Tirmidhi n°212, Sunan Abi Dawud n°521"
+        },
+        {
+          "fr": "Le moment où le serviteur est le plus proche de son Seigneur est lorsqu'il est en prosternation. Multipliez donc les invocations [à ce moment].",
+          "ph": "Aqrabu mā yakūnu-l-'abdu min Rabbihi wa huwa sājid, fa-akthirū-d-du'ā'.",
+          "ar": "أَقْرَبُ مَا يَكُونُ الْعَبْدُ مِنْ رَبِّهِ وَهُوَ سَاجِدٌ، فَأَكْثِرُوا الدُّعَاءَ",
+          "source": "Sahih Muslim n°482"
+        },
+        {
+          "fr": "Deux invocations ne sont pas rejetées, ou sont rarement rejetées : l'invocation au moment de l'appel (l'Adhan) et sous la pluie.",
+          "ph": "Thintāni lā turaddāni aw qallamā turaddān: ad-du'ā'u 'inda-n-nidā'i wa taḥta-l-maṭar.",
+          "ar": "ثِنْتَانِ لَا تُرَدَّانِ أَوْ قَلَّمَا تُرَدَّانِ الدُّعَاءُ عِنْدَ النِّدَاءِ وَتَحْتَ الْمَطَرِ",
+          "source": "Sunan Abi Dawud n°2540 - Authentifié par Al-Albanee"
+        },
+        {
+          "fr": "Il y a certes dans la nuit une heure durant laquelle aucun homme musulman ne demande à Allah un bien de ce monde ou de l'autre sans qu'Allah ne le lui donne, et ce chaque nuit.",
+          "ph": "Inna fī-l-layli la-sā'atan, lā yuwāfiquhā rajulun muslimun yas'alu-Llāha khayran...",
+          "ar": "إِنَّ فِي اللَّيْلِ لَسَاعَةً لَا يُوَافِقُهَا رَجُلٌ مُسْلِمٌ يَسْأَلُ اللَّهَ خَيْرًا مِنْ أَمْرِ الدُّنْيَا وَالْآخِرَةِ إِلَّا أَعْطَاهُ إِيَّاهُ وَذَلِكَ كُلَّ لَيْلَةٍ",
+          "source": "Sahih Muslim n°757"
+        },
+        {
+          "fr": "On demanda : 'Ô Messager d'Allah, quelle invocation est la plus écoutée ?' Il répondit : 'Au cœur de la dernière partie de la nuit, et à la fin des prières obligatoires (avant le salam ou juste après).'",
+          "ph": "Jawfa-l-layli-l-ākhiri wa dubura-ṣ-ṣalawāti-l-maktūbāt.",
+          "ar": "جَوْفَ اللَّيْلِ الْآخِرِ وَدُبُرَ الصَّلَوَاتِ الْمَكْتُوبَاتِ",
+          "source": "Sunan at-Tirmidhi n°3499 - Authentifié par Al-Albanee"
+        },
+        {
+          "fr": "L'invocation du voyageur, celle du père [pour son enfant] et celle de l'opprimé sont exaucées, il n'y a aucun doute à leur sujet.",
+          "ph": "Thalāthu da'awātin mustajābātun lā shakki fīhinn: da'watu-l-maẓlūm, wa da'watu-l-musāfir, wa da'watu-l-wālid...",
+          "ar": "ثَلَاثُ دَعَوَاتٍ مُسْتَجَابَاتٌ لَا شَكَّ فِيهِنَّ: دَعْوَةُ الْمَظْلُومِ، وَدَعْوَةُ الْمُسَافِرِ، وَدَعْوَةُ الْوَالِدِ عَلَى وَلَدِهِ",
+          "source": "Sunan at-Tirmidhi n°1905, Sunan Abi Dawud n°1536"
+        },
+        {
+          "fr": "L'invocation du jeûneur au moment où il rompt son jeûne n'est pas rejetée.",
+          "ph": "Inna li-ṣ-ṣā'imi 'inda fiṭrihī la-da'watan mā turadd.",
+          "ar": "إِنَّ لِلصَّائِمِ عِنْدَ فِطْرِهِ لَدَعْوَةً مَا تُرَدُّ",
+          "source": "Sunan Ibn Majah n°1753 - Authentifié par Al-Busiri"
+        },
+        {
+          "fr": "Lorsque vous entendez le chant des coqs, demandez à Allah de Ses faveurs, car ils ont vu un ange.",
+          "ph": "Idhā sami'tum ṣiyāḥa-d-diyakati fa-s'alū-Llāha min faḍlih, fa-innahā ra'at malakā.",
+          "ar": "إِذَا سَمِعْتُمْ صِيَاحَ الدِّيَكَةِ فَاسْأَلُوا اللَّهَ مِنْ فَضْلِهِ، فَإِنَّهَا رَأَتْ مَلَكًا",
+          "source": "Sahih al-Bukhari n°3303, Sahih Muslim n°2729"
+        }
+      ]
+    },
+    "istighfar": {
+      "title_fr": "L'imploration du pardon (Istighfâr)",
+      "title_ar": "الاِسْتِغْفَار",
+      "verses": [
+        {
+          "fr": "Et Allah n'est point tel à les châtier alors qu'ils demandent pardon.",
+          "ph": "Wa mā kāna-Llāhu mu'adhdhibahum wa hum yastaghfirūn.",
+          "ar": "وَمَا كَانَ اللَّهُ مُعَذِّبَهُمْ وَهُمْ يَسْتَغْفِرُونَ",
+          "source": "Coran, Sourate Al-Anfal 8:33"
+        },
+        {
+          "fr": "Implorez le pardon de votre Seigneur, car Il est plein de pardon, pour qu'Il vous envoie du ciel des pluies abondantes, et qu'Il vous accorde beaucoup de biens et d'enfants, et vous donne des jardins et des ruisseaux.",
+          "ph": "Fa-qultu-staghfirū Rabbakum innahū kāna Ghaffārā, yursili-s-samā'a 'alaykum midrārā, wa yumdidkum bi-amwālin wa banīna wa yaj'al lakum jannātin wa yaj'al lakum anhārā.",
+          "ar": "فَقُلْتُ اسْتَغْفِرُوا رَبَّكُمْ إِنَّهُ كَانَ غَفَّارًا . يُرْسِلِ السَّمَاءَ عَلَيْكُم مِّدْرَارًا . وَيُمْدِدْكُم بِأَمْوَالٍ وَبَنِينَ وَيَجْعَل لَّكُمْ جَنَّاتٍ وَيَجْعَل لَّكُمْ أَنْهَارًا",
+          "source": "Coran, Sourate Nuh 71:10-12"
+        },
+        {
+          "fr": "Quiconque agit mal ou fait du tort à lui-même, puis implore le pardon d'Allah, trouvera Allah Pardonneur et Miséricordieux.",
+          "ph": "Wa man ya'mal sū'an aw yaẓlim nafsahū thumma yastaghfiri-Llāha yajidi-Llāha Ghafūran Raḥīmā.",
+          "ar": "وَمَنْ يَعْمَلْ سُوءًا أَوْ يَظْلِمْ نَفْسَهُ ثُمَّ يَسْتَغْفِرِ اللَّهَ يَجِدِ اللَّهَ غَفُورًا رَحِيمًا",
+          "source": "Coran, Sourate An-Nisa 4:110"
+        },
+        {
+          "fr": "Et demandez pardon à votre Seigneur, puis repentez-vous à Lui. Mon Seigneur est plein de miséricorde et d'affection.",
+          "ph": "Wa-staghfirū Rabbakum thumma tūbū ilayh, inna Rabbī Raḥīmun Wadūd.",
+          "ar": "وَاسْتَغْفِرُوا رَبَّكُمْ ثُمَّ تُوبُوا إِلَيْهِ ۚ إِنَّ رَبِّي رَحِيمٌ وَدُودٌ",
+          "source": "Coran, Sourate Hud 11:90"
+        },
+        {
+          "fr": "Et demandez pardon à Allah. Certes, Allah est Pardonneur et Miséricordieux.",
+          "ph": "Wa-staghfirū-Llāh, inna-Llāha Ghafūrun Raḥīm.",
+          "ar": "وَاسْتَغْفِرُوا اللَّهَ ۖ إِنَّ اللَّهَ غَفُورٌ رَحِيمٌ",
+          "source": "Coran, Sourate Al-Baqarah 2:199"
+        },
+        {
+          "fr": "Ceux qui, lorsqu'ils ont commis une infamie ou causé du tort à leurs propres âmes, se souviennent d'Allah et demandent pardon pour leurs péchés – et qui pardonne les péchés si ce n'est Allah ?",
+          "ph": "Wa-l-ladhīna idhā fa'alū fāḥishatan aw ẓalamū anfusahum dhakarū-Llāha fa-staghfarū li-dhunūbihim wa man yaghfiru-dh-dhunūba illa-Llāh...",
+          "ar": "وَالَّذِينَ إِذَا فَعَلُوا فَاحِشَةً أَوْ ظَلَمُوا أَنْفُسَهُمْ ذَكَرُوا اللَّهَ فَاسْتَغْفَرُوا لِذُنُوبِهِمْ وَمَنْ يَغْفِرُ الذُّنُوبَ إِلَّا اللَّهُ",
+          "source": "Coran, Sourate Ali 'Imran 3:135"
+        },
+        {
+          "fr": "Hâtez-vous vers un pardon de votre Seigneur ainsi qu'un Paradis aussi large que les cieux et la terre, préparé pour les pieux.",
+          "ph": "Wa sāri'ū ilā maghfiratin min Rabbikum wa jannatin 'arḍuhā-s-samāwātu wa-l-arḍu u'iddat li-l-muttaqīn.",
+          "ar": "وَسَارِعُوا إِلَىٰ مَغْفِرَةٍ مِّن رَّبِّكُمْ وَجَنَّةٍ عَرْضُهَا السَّمَاوَاتُ وَالْأَرْضُ أُعِدَّتْ لِلْمُتَّقِينَ",
+          "source": "Coran, Sourate Ali 'Imran 3:133"
+        },
+        {
+          "fr": "Et demandez pardon à votre Seigneur, puis repentez-vous à Lui pour qu'Il vous accorde une belle jouissance jusqu'à un terme fixé.",
+          "ph": "Wa ani-staghfirū Rabbakum thumma tūbū ilayhi yumatti'kum matā'an ḥasanan ilā ajalin musammā...",
+          "ar": "وَأَنِ اسْتَغْفِرُوا رَبَّكُمْ ثُمَّ تُوبُوا إِلَيْهِ يُمَتِّعْكُم مَّتَاعًا حَسَنًا إِلَىٰ أَجَلٍ مُّسَمًّى",
+          "source": "Coran, Sourate Hud 11:3"
+        },
+        {
+          "fr": "Ô Mon peuple, demandez pardon à votre Seigneur, puis repentez-vous à Lui. Il enverra sur vous du ciel des pluies abondantes et ajoutera de la force à votre force.",
+          "ph": "Wa yā qawmi-staghfirū Rabbakum thumma tūbū ilayhi yursili-s-samā'a 'alaykum midrāran wa yazidkum quwwatan ilā quwwatikum...",
+          "ar": "وَيَا قَوْمِ اسْتَغْفِرُوا رَبَّكُمْ ثُمَّ تُوبُوا إِلَيْهِ يُرْسِلِ السَّمَاءَ عَلَيْكُم مِّدْرَارًا وَيَزِدْكُمْ قُوَّةً إِلَىٰ قُوَّتِكُمْ",
+          "source": "Coran, Sourate Hud 11:52"
+        },
+        {
+          "fr": "Dis : Ô Mes serviteurs qui avez commis des excès à votre propre détriment, ne désespérez pas de la miséricorde d'Allah. Car Allah pardonne tous les péchés.",
+          "ph": "Qul yā 'ibādiya-l-ladhīna asrafū 'alā anfusihim lā taqnaṭū min raḥmati-Llāh, inna-Llāha yaghfiru-dh-dhunūba jamī'ā.",
+          "ar": "قُلْ يَا عِبَادِيَ الَّذِينَ أَسْرَفُوا عَلَىٰ أَنْفُسَهِمْ لَا تَقْنَطُوا مِن رَّحْمَةِ اللَّهِ ۚ إِنَّ اللَّهَ يَغْفِرُ الذُّنُوبَ جَمِيعًا",
+          "source": "Coran, Sourate Az-Zumar 39:53"
+        }
+      ],
+      "hadiths": [
+        {
+          "fr": "Par Allah ! J'implore le pardon d'Allah et je me repens à Lui plus de soixante-dix fois par jour.",
+          "ph": "Wa-Llāhi innī la-astaghfiru-Llāha wa atūbu ilayhi fī-l-yawmi akthara min sab'īna marrah.",
+          "ar": "وَاللَّهِ إِنِّي لَأَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ فِي الْيَوْمِ أَكْثَرَ مِنْ سَبْعِينَ مَرَّةً",
+          "source": "Sahih al-Bukhari n°6307"
+        },
+        {
+          "fr": "Quiconque multiplie les demandes de pardon, Allah lui ménage une issue pour chaque détresse, un soulagement pour chaque angoisse, et Il lui accorde Sa subsistance par des voies sur lesquelles il ne comptait pas.",
+          "ph": "Man lazima-l-istighfāra ja'ala-Llāhu lahū min kulli ḍīqin makhrajā, wa min kulli hammin farajā, wa razaqahū min ḥaythu lā yaḥtasib.",
+          "ar": "مَنْ لَزِمَ الِاسْتِغْفَارَ جَعَلَ اللَّهُ لَهُ مِنْ كُلِّ ضِيقٍ مَخْرَجًا، وَمِنْ كُلِّ هَمٍّ فَرَجًا، وَرَزَقَهُ مِنْ حَيْثُ لَا يَحْتَسِبُ",
+          "source": "Sunan Ibn Majah n°3819"
+        },
+        {
+          "fr": "Allah le Très Haut dit : Ô fils d'Adam ! Tant que tu M'invoques et que tu penses du bien de Moi, Je te pardonne tes péchés passés sans m'en soucier. Ô fils d'Adam ! Si tes péchés atteignaient les nuages du ciel, puis que tu demandais Mon pardon, Je te pardonnerais.",
+          "ph": "Qāla-Llāhu Ta'ālā: Yā ibna Ādama innaka mā da'awtanī wa rajawtanī ghafartu laka 'alā mā kāna minka wa lā ubālī, yā ibna Ādama law balaghat dhunūbuka 'anāna-s-samā'i thumma-staghfartanī ghafartu lak.",
+          "ar": "قَالَ اللَّهُ تَعَالَى : يَا ابْنَ آدَمَ إِنَّكَ مَا دَعَوْتَنِي وَرَجَوْتَنِي غَفَرْتُ لَكَ عَلَى مَا كَانَ مِنْكَ وَلَا أُبَالِي ، يَا ابْنَ آدَمَ لَوْ بَلَغَتْ ذُنُوبُكَ عَنَانَ السَّمَاءِ ثُمَّ اسْتَغْفَرْتَنِي غَفَرْتُ لَكَ",
+          "source": "Sunan at-Tirmidhi n°3540"
+        },
+        {
+          "fr": "Le maître de la demande de pardon (Sayyid al-Istighfar) consiste à ce que le serviteur dise : Ô Allah, Tu es mon Seigneur, il n'y a de divinité digne d'adoration que Toi...",
+          "ph": "Allāhumma Anta Rabbī lā ilāha illā Anta khalaqtanī wa anā 'abduka...",
+          "ar": "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ خَلَقْتَنِي وَأَنَا عَبْدُكَ وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ",
+          "source": "Sahih al-Bukhari n°6306"
+        },
+        {
+          "fr": "Certes, le Diable a dit : Par Ta grandeur, ô Seigneur ! Je ne cesserai d'égarer Tes serviteurs tant que leurs âmes seront dans leurs corps. Le Seigneur répondit : Par Ma grandeur et Ma majesté ! Je ne cesserai de leur pardonner tant qu'ils Me demanderont pardon.",
+          "ph": "Inna-sh-Shayṭāna qāla: Wa 'izzatika yā Rabbi lā abrāḥu ughwī 'ibādaka mā dāmat arwāḥuhum fī ajsādihim. Fa-qāla-Llāhu: Wa 'izzatī wa jalālī lā azālu aghfiru lahum mā-staghfarūnī.",
+          "ar": "إِنَّ الشَّيْطَانَ قَالَ: وَعِزَّتِكَ يَا رَبِّ لَا أَبْرَحُ أُغْوِي عِبَادَكَ مَا دَامَتْ أَرْوَاحُهُمْ فِي أَجْسَادِهِمْ. فَقَالَ اللَّهُ: وَعِزَّتِي وَجَلَالِي لَا أَزَالُ أَغْفِرُ لَهُمْ مَا اسْتَغْفَرُونِي",
+          "source": "Musnad Ahmad n°11013"
+        },
+        {
+          "fr": "Quiconque dit : 'J'implore le pardon d'Allah, en dehors de qui il n'y a pas d'autre divinité digne d'adoration, le Vivant, Celui qui subsiste par Lui-même, et je me repens à Lui', ses péchés seront pardonnés, même s'il avait fui du champ de bataille.",
+          "ph": "Man qāla: Astaghfiru-Llāha-l-ladhī lā ilāha illā Huwa-l-Ḥayyu-l-Qayyūmu wa atūbu ilayh, ghufira lahū wa in kāna farra mina-z-zaḥf.",
+          "ar": "مَنْ قَالَ: أَسْتَغْفِرُ اللَّهَ الَّذِي لَا إِلَهَ إِلَّا هُوَ الْحَيَّ الْقَيُّومَ وَأَتُوبُ إِلَيْهِ، غُفِرَ لَهُ وَإِنْ كَانَ فَرَّ مِنَ الزَّحْفِ",
+          "source": "Sunan at-Tirmidhi n°3577"
+        },
+        {
+          "fr": "Si vous ne commettiez pas de péchés, Allah vous ferait disparaître et amènerait un peuple qui commettrait des péchés puis Lui demanderait pardon, et Il leur pardonnerait.",
+          "ph": "Law lam tudhnibū la-dhahaba-Llāhu bikum wa la-jā'a bi-qawmin yudhnibūna fa-yastaghfirūna-Llāha fa-yaghfiru lahum.",
+          "ar": "لَوْ لَمْ تُذْنِبُوا لَذَهَبَ اللَّهُ بِكُمْ وَلَجَاءَ بِقَوْمٍ يُذْنِبُونَ فَيَسْتَغْفِرُونَ اللَّهَ فَيَغْفِرُ لَهُمْ",
+          "source": "Sahih Muslim n°2749"
+        },
+        {
+          "fr": "Il y a parfois un voile sur mon cœur et j'implore certes le pardon d'Allah cent fois par jour.",
+          "ph": "Innahū la-yughānu 'alā qalbī wa innī la-astaghfiru-Llāha fī-l-yawmi mi'ata marrah.",
+          "ar": "إِنَّهُ لَيُغَانُ عَلَى قَلْبِي وَإِنِّي لَأَسْتَغْفِرُ اللَّهَ فِي الْيَوْمِ مِائَةَ مَرَّةٍ",
+          "source": "Sahih Muslim n°2702"
+        },
+        {
+          "fr": "Annoncez la bonne nouvelle à celui qui trouve dans son registre de nombreuses demandes de pardon.",
+          "ph": "Ṭūbā li-man wajada fī ṣaḥīfatihi-stighfāran kathīrā.",
+          "ar": "طُوبَى لِمَنْ وَجَدَ فِي صَحِيفَتِهِ اسْتِغْفَارًا كَثِيرًا",
+          "source": "Sunan Ibn Majah n°3818"
+        },
+        {
+          "fr": "Le Seigneur est au plus proche de Son serviteur durant la dernière partie de la nuit. Si tu peux faire partie de ceux qui mentionnent Allah à cette heure, alors fais-le.",
+          "ph": "Aqrabu mā yakūnu-r-Rabbu mina-l-'abdi fī jawfi-l-layli-l-ākhir, fa-in istaṭa'ta an takūna mimman yadhkuru-Llāha fī tilka-s-sā'ati fa-kun.",
+          "ar": "أَقْرَبُ مَا يَكُونُ الرَّبُّ مِنَ الْعَبْدِ فِي جَوْفِ اللَّيْلِ الْآخِرِ فَإِنِ اسْتَطَعْتَ أَنْ تَكُونَ مِمَّنْ يَذْكُرُ اللَّهَ فِي تِلْكَ السَّاعَةِ فَكُنْ",
+          "source": "Sunan at-Tirmidhi n°3579"
+        }
+      ]
+    },
+    "unicite": {
+      "title_fr": "L'Unicité (Lā ilāha illa-Llāh)",
+      "title_ar": "التَّوْحِيد",
+      "verses": [
+        {
+          "fr": "Sache donc qu'en vérité, il n'y a de divinité digne d'adoration qu'Allah, et implore le pardon pour ton péché.",
+          "ph": "Fa-'lam annahū lā ilāha illa-Llāhu wa-staghfir li-dhambik.",
+          "ar": "فَاعْلَمْ أَنَّهُ لَا إِلَٰهَ إِلَّا اللَّهُ وَاسْتَغْفِرْ لِذَنبِكَ",
+          "source": "Coran, Sourate Muhammad 47:19"
+        },
+        {
+          "fr": "Allah ! Pas de divinité digne d'adoration que Lui, le Vivant, Celui qui subsiste par Lui-même (Al-Qayyum). Ni somnolence ni sommeil ne S'emparent de Lui.",
+          "ph": "Allāhu lā ilāha illā Huwa-l-Ḥayyu-l-Qayyūm, lā ta'khudhuhū sinatun wa lā nawm...",
+          "ar": "اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ",
+          "source": "Coran, Sourate Al-Baqarah 2:255 (Ayat al-Kursi)"
+        },
+        {
+          "fr": "Dis : Il est Allah, Unique. Allah, Le Seul à être imploré pour ce que Nous désirons. Il n'a jamais engendré, n'a pas été engendré non plus. Et nul n'est égal à Lui.",
+          "ph": "Qul Huwa-Llāhu Aḥad. Allāhu-ṣ-Ṣamad. Lam yalid wa lam yūlad. Wa lam yakun lahū kufuwan aḥad.",
+          "ar": "قُلْ هُوَ اللَّهُ أَحَدٌ . اللَّهُ الصَّمَدُ . لَمْ يَلِدْ وَلَمْ يُولَدْ . وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ",
+          "source": "Coran, Sourate Al-Ikhlas 112:1-4"
+        },
+        {
+          "fr": "Certes, c'est Moi Allah : pas de divinité digne d'adoration que Moi. Adore-Moi donc et accomplis la prière pour te souvenir de Moi.",
+          "ph": "Innanī ana-Llāhu lā ilāha illā Ana fa'budnī wa aqimi-ṣ-ṣalāta li-dhikrī.",
+          "ar": "إِنَّنِي أَنَا اللَّهُ لَا إِلَٰهَ إِلَّا أَنَا فَاعْبُدْنِي وَأَقِمِ الصَّلَاةَ لِذِكْرِي",
+          "source": "Coran, Sourate Taha 20:14"
+        },
+        {
+          "fr": "Votre Divinité est en vérité une Divinité Unique. Pas de divinité digne d'adoration à part Lui, le Tout Miséricordieux, le Très Miséricordieux.",
+          "ph": "Wa ilāhukum ilāhun wāḥid, lā ilāha illā Huwa-r-Raḥmānu-r-Raḥīm.",
+          "ar": "وَإِلَٰهُكُمْ إِلَٰهٌ وَاحِدٌ ۖ لَّا إِلَٰهَ إِلَّا هُوَ الرَّحْمَٰنُ الرَّحِيمُ",
+          "source": "Coran, Sourate Al-Baqarah 2:163"
+        },
+        {
+          "fr": "Allah atteste, et aussi les Anges et les doués de science, qu'il n'y a de divinité digne d'adoration que Lui, Le Mainteneur de la justice. Pas de divinité digne d'adoration à part Lui, le Puissant, le Sage !",
+          "ph": "Shahida-Llāhu annahū lā ilāha illā Huwa wa-l-malā'ikatun wa ulū-l-'ilmi qā'iman bi-l-qisṭ, lā ilāha illā Huwa-l-'Azīzu-l-Ḥakīm.",
+          "ar": "شَهِدَ اللَّهُ أَنَّهُ لَا إِلَٰهَ إِلَّا هُوَ وَالْمَلَائِكَةُ وَأُولُو الْعِلْمِ قَائِمًا بِالْقِسْطِ ۚ لَا إِلَٰهَ إِلَّا هُوَ الْعَزِيزُ الْحَكِيمُ",
+          "source": "Coran, Sourate Ali 'Imran 3:18"
+        },
+        {
+          "fr": "Et Nous n'avons envoyé avant toi aucun Messager à qui Nous n'ayons révélé : 'Pas de divinité digne d'adoration que Moi. Adorez-Moi donc.'",
+          "ph": "Wa mā arsalnā min qablika min rasūlin illā nūḥī ilayhi annahū lā ilāha illā Ana fa'budūn.",
+          "ar": "وَمَا أَرْسَلْنَا مِن قَبْلِكَ مِن رَّسُولٍ إِلَّا نُوحِي إِلَيْهِ أَنَّهُ لَا إِلَٰهَ إِلَّا أَنَا فَاعْبُدُونِ",
+          "source": "Coran, Sourate Al-Anbiya 21:25"
+        },
+        {
+          "fr": "Dis : 'Je suis seulement un avertisseur. Il n'y a pas de divinité digne d'adoration d'autre qu'Allah, l'Unique, le Dominateur Suprême.'",
+          "ph": "Qul innamā anā mundhirun wa mā min ilāhin illa-Llāhu-l-Wāḥidu-l-Qahhār.",
+          "ar": "قُلْ إِنَّمَا أَنَا مُنذِرٌ ۖ وَمَا مِنْ إِلَٰهٍ إِلَّا اللَّهُ الْوَاحِدُ الْقَهَّارُ",
+          "source": "Coran, Sourate Sad 38:65"
+        },
+        {
+          "fr": "C'est Lui Allah, nulle divinité digne d'adoration autre que Lui, le Connaisseur de l'Invisible tout comme du visible. C'est Lui le Tout Miséricordieux, le Très Miséricordieux.",
+          "ph": "Huwa-Llāhu-l-ladhī lā ilāha illā Huwa 'Ālimu-l-ghaybi wa-sh-shahādah, Huwa-r-Raḥmānu-r-Raḥīm.",
+          "ar": "هُوَ اللَّهُ الَّذِي لَا إِلَٰهَ إِلَّا هُوَ ۖ عَالِمُ الْغَيْبِ وَالشَّهَادَةِ ۖ هُوَ الرَّحْمَٰنُ الرَّحِيمُ",
+          "source": "Coran, Sourate Al-Hashr 59:22"
+        },
+        {
+          "fr": "N'invoque donc pas d'autre divinité avec Allah, sinon tu seras du nombre des châtiés.",
+          "ph": "Fa-lā tad'u ma'a-Llāhi ilāhan ākhara fa-takūna mina-l-mu'adhdhabīn.",
+          "ar": "فَلَا تَدْعُ مَعَ اللَّهِ إِلَٰهًا آخَرَ فَتَكُونَ مِنَ الْمُعَذَّبِينَ",
+          "source": "Coran, Sourate Ash-Shu'ara 26:213"
+        }
+      ],
+      "hadiths": [
+        {
+          "fr": "Le meilleur dhikr est 'Lā ilāha illa-Llāh' (Il n'y a de divinité digne d'adoration qu'Allah) et la meilleure invocation est 'Al-ḥamdulillāh'.",
+          "ph": "Afḍalu-dh-dhikri Lā ilāha illa-Llāh, wa afḍalu-d-du'ā'i Al-ḥamdulillāh.",
+          "ar": "أَفْضَلُ الذِّكْرِ لَا إِلَهَ إِلَّا اللَّهُ وَأَفْضَلُ الدُّعَاءِ الْحَمْدُ لِلَّهِ",
+          "source": "Sunan at-Tirmidhi n°3383 - Authentifié par Al-Albanee"
+        },
+        {
+          "fr": "Quiconque dit cent fois par jour : 'Il n'y a de divinité digne d'adoration qu'Allah, Unique, sans associé, à Lui la royauté, à Lui la louange et Il est Capable de toute chose', aura la récompense de l'affranchissement de dix esclaves, cent bonnes actions lui seront inscrites, cent péchés lui seront effacés...",
+          "ph": "Lā ilāha illa-Llāhu waḥdahū lā sharīka lah, lahu-l-mulku wa lahu-l-ḥamdu wa Huwa 'alā kulli shay'in Qadīr.",
+          "ar": "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
+          "source": "Sahih al-Bukhari n°3293, Sahih Muslim n°2691"
+        },
+        {
+          "fr": "La clé du Paradis est le témoignage qu'il n'y a de divinité digne d'adoration qu'Allah (Lā ilāha illa-Llāh).",
+          "ph": "Miftāḥu-l-jannati shahādatu an lā ilāha illa-Llāh.",
+          "ar": "مِفْتَاحُ الْجَنَّةِ شَهَادَةُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ",
+          "source": "Musnad Ahmad n°22103"
+        },
+        {
+          "fr": "Le Prophète d'Allah Nuh (Noé) dit à son fils au moment de sa mort : 'Je t'ordonne de t'attacher à Lā ilāha illa-Llāh. Certes, si les sept cieux et les sept terres étaient placés sur un plateau d'une balance et que Lā ilāha illa-Llāh était placé sur l'autre plateau, Lā ilāha illa-Llāh l'emporterait.'",
+          "ph": "Law anna-s-samāwāti-s-sab'a wa-l-araḍīna-s-sab'a fī kaffatin wa Lā ilāha illa-Llāh fī kaffatin, malat bihinna Lā ilāha illa-Llāh.",
+          "ar": "لَوْ أَنَّ السَّمَاوَاتِ السَّبْعَ وَالْأَرَضِينَ السَّبْعَ فِي كَفَّةٍ وَلَا إِلَهَ إِلَّا اللَّهُ فِي كَفَّةٍ ، مَالَتْ بِهِنَّ لَا إِلَهَ إِلَّا اللَّهُ",
+          "source": "Rapporté par Al-Bukhari dans Al-Adab Al-Mufrad n°548"
+        },
+        {
+          "fr": "Quiconque meurt en sachant pertinemment qu'il n'y a pas de divinité digne d'adoration en dehors d'Allah entrera au Paradis.",
+          "ph": "Man māta wa huwa ya'lamu annahū lā ilāha illa-Llāhu dakhala-l-jannah.",
+          "ar": "مَنْ مَاتَ وَهُوَ يَعْلَمُ أَنَّهُ لَا إِلَهَ إِلَّا اللَّهُ دَخَلَ الْجَنَّةَ",
+          "source": "Sahih Muslim n°26"
+        },
+        {
+          "fr": "Les personnes qui auront le plus le droit à mon intercession le Jour de la Résurrection seront celles qui auront dit 'Lā ilāha illa-Llāh' avec une sincérité totale venant du cœur.",
+          "ph": "As'adu-n-nāsi bi-shafā'atī yawma-l-qiyāmati man qāla Lā ilāha illa-Llāh khāliṣan min qalbihi.",
+          "ar": "أَسْعَدُ النَّاسِ بِشَفَاعَتِي يَوْمَ الْقِيَامَةِ مَنْ قَالَ لَا إِلَهَ إِلَّا اللَّهُ خَالِصًا مِنْ قَلْبِهِ",
+          "source": "Sahih al-Bukhari n°99"
+        },
+        {
+          "fr": "Le Messager d'Allah a dit : Renouvelez votre foi. Les compagnons demandèrent : 'Comment renouveler notre foi, ô Messager d'Allah ?' Il répondit : Multipliez la formulation 'Lā ilāha illa-Llāh'.",
+          "ph": "Jaddidū īmānakum. Qālū: Kayfa nujaddidu īmānanā ? Qāla: Akthirū min qawli Lā ilāha illa-Llāh.",
+          "ar": "جَدِّدُوا إِيمَانَكُمْ قَالُوا: كَيْفَ نُجَدِّدُ إِيمَانَنَا؟ قَالَ: أَكْثِرُوا مِنْ قَوْلِ لَا إِلَهَ إِلَّا اللَّهُ",
+          "source": "Musnad Ahmad n°8710 - Authentifié par Ahmad Shakir"
+        },
+        {
+          "fr": "Quiconque dont les dernières paroles avant de quitter ce monde sont 'Lā ilāha illa-Llāh' entrera au Paradis.",
+          "ph": "Man kāna ākhiru kalāmihi Lā ilāha illa-Llāh dakhala-l-jannah.",
+          "ar": "مَنْ كَانَ آخِرُ كَلَامِهِ لَا إِلَهَ إِلَّا اللَّهُ دَخَلَ الْجَنَّةَ",
+          "source": "Sunan Abi Dawud n°3116"
+        },
+        {
+          "fr": "La meilleure invocation à dire le jour d'Arafat, ainsi que ce que moi et les prophètes avant moi avons dit, est : 'Il n'y a de divinité digne d'adoration qu'Allah, Unique, sans associé, à Lui la royauté, à Lui la louange et Il est Capable de toute chose.'",
+          "ph": "Afḍalu-d-du'ā'i du'ā'u yawmi 'Arafah, wa afḍalu mā qultu anā wa-n-nabiyyūna min qablī: Lā ilāha illa-Llāhu waḥdahū lā sharīka lah...",
+          "ar": "أَفْضَلُ الدُّعَاءِ دُعَاءُ يَوْمِ عَرَفَةَ ، وَأَفْضَلُ مَا قُلْتُ أَنَا وَالنَّبِيُّونَ مِنْ قَبْلِي : لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ",
+          "source": "Sunan at-Tirmidhi n°3585"
+        },
+        {
+          "fr": "Une fois, un homme parmi la communauté sera appelé devant toutes les créatures le Jour de la Résurrection. On déploiera pour lui 99 registres de péchés, chaque registre s'étendant à perte de vue. Allah dira : 'As-tu une bonne action ?' On sortira alors une petite carte (Bitaqah) sur laquelle est écrit le témoignage 'Lā ilāha illa-Llāh'. Les 99 registres seront mis sur un plateau et la carte sur l'autre : les registres s'envoleront tant la carte sera lourde.",
+          "ph": "Fa-tuḍa'u-s-sijillātu fī kaffatin wa-l-biṭāqatu fī kaffah, fa-ṭāshati-s-sijillātu wa thaqulati-l-biṭāqah.",
+          "ar": "فَتُوضَعُ السِّجِلَّاتُ فِي كَفَّةٍ وَالْبِطَاقَةُ فِي كَفَّةٍ ، فَطَاشَتِ السِّجِلَّاتُ وَثَقُلَتِ الْبِطَاقَةُ",
+          "source": "Sunan at-Tirmidhi n°2639"
+        }
+      ]
+    },
+    "gratitude": {
+      "title_fr": "La Gratitude (Al-ḥamdulillāh)",
+      "title_ar": "الحَمْد",
+      "verses": [
+        {
+          "fr": "Et lorsque votre Seigneur proclama : 'Si vous êtes reconnaissants, Très certainement J'augmenterai [Mes bienfaits] pour vous. Mais si vous êtes ingrats, Mon châtiment sera bien terrible.'",
+          "ph": "Wa idh ta'adhdhana Rabbukum la-in shakartum la-azīdannakum wa la-in kafartum inna 'adhābī la-shadīd.",
+          "ar": "وَإِذْ تَأَذَّنَ رَبُّكُمْ لَئِن شَكَرْتُمْ لَأَزِيدَنَّكُمْ ۖ وَلَئِن كَفَرْتُمْ إِنَّ عَذَابِي لَشَدِيدٌ",
+          "source": "Coran, Sourate Ibrahim 14:7"
+        },
+        {
+          "fr": "Souvenez-vous de Moi donc, Je vous me souviendrai de vous. Soyez reconnaissants envers Moi et ne soyez pas ingrats.",
+          "ph": "Fa-dhkurūnī adhkurkum wa-shkurū lī wa lā takfurūn.",
+          "ar": "فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ",
+          "source": "Coran, Sourate Al-Baqarah 2:152"
+        },
+        {
+          "fr": "Qu'aurait Allah à vous châtier si vous êtes reconnaissants et croyants ? Allah est Reconnaissant et Omniscient.",
+          "ph": "Mā yaf'alu-Llāhu bi-'adhābikum in shakartum wa āmantum, wa kāna-Llāhu Shākiran 'Alīmā.",
+          "ar": "مَّا يَفْعَلُ اللَّهُ بِعَذَابِكُمْ إِن شَكَرْتُمْ وَآمَنتُمْ ۚ وَكَانَ اللَّهُ شَاكِرًا عَلِيمًا",
+          "source": "Coran, Sourate An-Nisa 4:147"
+        },
+        {
+          "fr": "Et tout ce que vous avez comme bienfait provient d'Allah. Puis quand le malheur vous touche, c'est Lui que vous implorez à haute voix.",
+          "ph": "Wa mā bikum min ni'matin fa-mina-Llāhi thumma idhā massakumu-ḍ-ḍurru fa-ilayhi taj'arūn.",
+          "ar": "وَمَا بِكُم مِّن نِّعْمَةٍ فَمِنَ اللَّهِ ۖ ثُمَّ إِذَا مَسَّكُمُ الضُّرُّ فَإِلَيْهِ تَجْأَرُونَ",
+          "source": "Coran, Sourate An-Nahl 16:53"
+        },
+        {
+          "fr": "Il en est ainsi pour qu'Allah récompense les véridiques pour leur sincérité...",
+          "ph": "Li-yajziya-Llāhu-ṣ-ṣādiqīna bi-ṣidqihim...",
+          "ar": "لِّيَجْزِيَ اللَّهُ الصَّادِقِينَ بِصِدْقِهِمْ",
+          "source": "Coran, Sourate Al-Ahzab 33:24"
+        },
+        {
+          "fr": "Si vous calculez les bienfaits d'Allah, vous ne saurez les dénombrer. Certes, Allah est Pardonneur et Miséricordieux.",
+          "ph": "Wa in ta'uddū ni'mata-Llāhi lā tuḥṣūhā, inna-Llāha la-Ghafūrun Raḥīm.",
+          "ar": "وَإِن تَعُدُّوا نِعْمَةَ اللَّهِ لَا تُحْصُوهَا ۗ إِنَّ اللَّهَ لَغَفُورٌ رَّحِيمٌ",
+          "source": "Coran, Sourate An-Nahl 16:18"
+        },
+        {
+          "fr": "C'est par une miséricorde d'Allah que tu as été si doux envers eux...",
+          "ph": "Fa-bimā raḥmatin mina-Llāhi linta lahum...",
+          "ar": "فَبِمَا رَحْمَةٍ مِّنَ اللَّهِ لِنتَ لَهُمْ",
+          "source": "Coran, Sourate Ali 'Imran 3:159"
+        },
+        {
+          "fr": "Dis : 'C'est par la grâce d'Allah et par Sa miséricorde ! Voilà de quoi ils doivent se réjouir. Cela vaut mieux que ce qu'ils amassent.'",
+          "ph": "Qul bi-faḍli-Llāhi wa bi-raḥmatihī fa-bi-dhālika fa-l-yafraḥū, huwa khayrun mimmā yajma'ūn.",
+          "ar": "قُلْ بِفَضْلِ اللَّهِ وَبِرَحْمَتِهِ فَبِذَٰلِكَ فَلْيَفْرَحُوا هُوَ خَيْرٌ مِّمَّا يَجْمَعُونَ",
+          "source": "Coran, Sourate Yunus 10:58"
+        },
+        {
+          "fr": "Mangez donc de ce qu'Allah vous a attribué de licite et de bon. Et soyez reconnaissants pour les bienfaits d'Allah, si c'est Lui que vous adorez.",
+          "ph": "Fa-kulū mimmā razaqakumu-Llāhu ḥalālan ṭayyiban wa-shkurū ni'mata-Llāhi in kuntum iyyāhu ta'budūn.",
+          "ar": "فَكُلُوا مِمَّا رَزَقَكُمُ اللَّهُ حَلَالًا طَيِّبًا وَاشْكُرُوا نِعْمَتَ اللَّهِ إِن كُنتُمْ إِيَّاهُ تَعْبُدُونَ",
+          "source": "Coran, Sourate An-Nahl 16:114"
+        },
+        {
+          "fr": "Et Il vous a accordé de tout ce que vous Lui avez demandé. Et si vous comptiez les bienfaits d'Allah, vous ne sauriez les dénombrer...",
+          "ph": "Wa ātākum min kulli mā sa'altumūh, wa in ta'uddū ni'mata-Llāhi lā tuḥṣūhā...",
+          "ar": "وَآتَاكُم مِّن كُلِّ مَا سَأَلْتُمُوهُ ۚ وَإِن تَعُدُّوا نِعْمَتَ اللَّهِ لَا تُحْصُوهَا",
+          "source": "Coran, Sourate Ibrahim 14:34"
+        }
+      ],
+      "hadiths": [
+        {
+          "fr": "Certes, Allah est pleinement satisfait du serviteur qui mange une nourriture et Le loue pour cela, ou qui boit une boisson et Le loue pour cela.",
+          "ph": "Inna-Llāha la-yarḍā 'ani-l-'abdi an ya'kula-l-aklata fa-yaḥmadahū 'alayhā, aw yashraba-sh-sharbata fa-yaḥmadahū 'alayhā.",
+          "ar": "إِنَّ اللَّهَ لَيَرْضَى عَنِ الْعَبْدِ أَنْ يَأْكُلَ الْأَكْلَةَ فَيَحْمَدَهُ عَلَيْهَا أَوْ يَشْرَبَ الشَّرْبَةَ فَيَحْمَدَهُ عَلَيْهَا",
+          "source": "Sahih Muslim n°2734"
+        },
+        {
+          "fr": "Le Prophète priait la nuit au point de se fissurer les pieds. On lui dit : 'Pourquoi fais-tu cela alors qu'Allah t'a pardonné tes péchés passés et futurs ?' Il répondit : 'Ne devrais-je pas être un serviteur reconnaissant ?'",
+          "ph": "A-falā akūnu 'abdan shakūrā.",
+          "ar": "أَفَلَا أَكُونُ عَبْدًا شَكُورًا",
+          "source": "Sahih al-Bukhari n°4837, Sahih Muslim n°2819"
+        },
+        {
+          "fr": "Regardez ceux qui sont au-dessous de vous et ne regardez pas ceux qui sont au-dessus de vous. C'est le meilleur moyen de ne pas minimiser les bienfaits d'Allah à votre égard.",
+          "ph": "Unẓurū ilā man huwa asfala minkum wa lā tanẓurū ilā man huwa fawqakum, fa-huwa ajdaru an lā tazdarū ni'mata-Llāhi 'alaykum.",
+          "ar": "انْظُرُوا إِلَى مَنْ هُوَ أَسْفَلَ مِنْكُمْ وَلَا تَنْظُرُوا إِلَى مَنْ هُوَ فَوْقَكُمْ فَهُوَ أَجْدَرُ أَنْ لَا تَزْدَرُوا نِعْمَةَ اللَّهِ عَلَيْكُمْ",
+          "source": "Sahih Muslim n°2963"
+        },
+        {
+          "fr": "Merveilleuse est la situation du croyant ! Certes, tout ce qui lui arrive est un bien pour lui (...) S'il traverse une période de joie, il remercie et c'est un bien pour lui. Et s'il est touché par un malheur, il endure et c'est un bien pour lui.",
+          "ph": "'Ajaban li-amri-l-mu'min, inna amrahū kullahū khayr... In aṣābat-hu sarrā'u shakara fa-kāna khayran lah, wa in aṣābat-hu darrā'u ṣabara fa-kāna khayran lah.",
+          "ar": "عَجَبًا لِأَمْرِ الْمُؤْمِنِ إِنَّ أَمْرَهُ كُلَّهُ خَيْرٌ ، إِنْ أَصَابَتْهُ سَرَّاءُ شَكَرَ فَكَانَ خَيْرًا لَهُ ، وَإِنْ أَصَابَتْهُ ضَرَّاءُ صَبَرَ فَكَانَ خَيْرًا لَهُ",
+          "source": "Sahih Muslim n°2999"
+        },
+        {
+          "fr": "Quiconque ne remercie pas les gens ne remercie pas Allah.",
+          "ph": "Man lā yashkuru-n-nāsa lā yashkuru-Llāh.",
+          "ar": "مَنْ لَا يَشْكُرُ النَّاسَ لَا يَشْكُرُ اللَّهَ",
+          "source": "Sunan at-Tirmidhi n°1954 - Authentifié par Al-Albanee"
+        },
+        {
+          "fr": "Le Prophète m'a pris par la main et a dit : 'Ô Mu'adh, par Allah je t'aime ! Je te conseille de ne jamais omettre de dire à la fin de chaque prière : Ô Allah, aide-moi à me souvenir de Toi, à Te remercier et à Parfaire mon adoration pour Toi.'",
+          "ph": "Allāhumma a'innī 'alā dhikrika wa shukrika wa ḥusni 'ibādatik.",
+          "ar": "اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ",
+          "source": "Sunan Abi Dawud n°1522 - Authentifié par An-Nawawi"
+        },
+        {
+          "fr": "Deux paroles sont légères sur la langue, lourdes sur la balance, et aimées du Tout Miséricordieux : 'Gloire et louange à Allah, Gloire à Allah l'Immense'.",
+          "ph": "Kalimatāni khafīfatāni 'alā-l-lisān, thaqīlatāni fī-l-mīzān, ḥabībatāni ilā-r-Raḥmān: Subḥāna-Llāhi wa bi-ḥamdih, Subḥāna-Llāhi-l-'Aẓīm.",
+          "ar": "كَلِمَتَانِ خَفِيفَتَانِ عَلَى اللِّسَانِ ثَقِيلَتَانِ فِي الْمِيزَانِ حَبِيبَتَانِ إِلَى الرَّحْمَنِ : سُبْحَانَ اللَّهِ وَبِحَمْدِهِ سُبْحَانَ اللَّهِ الْعَظِيمِ",
+          "source": "Sahih al-Bukhari n°6682, Sahih Muslim n°2694"
+        },
+        {
+          "fr": "La formulation 'Al-ḥamdulillāh' (La louange appartient à Allah) remplit la balance.",
+          "ph": "Wa-l-ḥamdulillāhi tamla'u-l-mīzān.",
+          "ar": "وَالْحَمْدُ لِلَّهِ تَمْلَأُ الْمِيزَانَ",
+          "source": "Sahih Muslim n°223"
+        },
+        {
+          "fr": "Quiconque se réveille le matin en étant en sécurité au milieu des siens, en bonne santé dans son corps et possédant sa nourriture pour la journée, c'est comme s'il possédait le monde entier.",
+          "ph": "Man aṣbaḥa minkum āminan fī sirbih, mu'āfan fī jasadih, 'indahu qūtu yawmih, fa-ka-annamā ḥīzat lahu-d-duniyā.",
+          "ar": "مَنْ أَصْبَحَ مِنْكُمْ آمِنًا فِي سِرْبِهِ ، مُعَافًى فِي جَسَدِهِ ، عِنْدَهُ قُوتُ يَوْمِهِ ، فَكَأَنَّمَا حِيزَتْ لَهُ الدُّنْيَا",
+          "source": "Sunan at-Tirmidhi n°2346"
+        },
+        {
+          "fr": "À celui à qui l'on fait un bien et qui dit à son bienfaiteur : 'Qu'Allah te récompense par un bien (Jazāk Allāhu khayran)', il aura certes atteint le summum du remerciement.",
+          "ph": "Man ṣuni'a ilayhi ma'rūfun fa-qāla li-fā'ilihi: Jazāka-Llāhu khayran, fa-qad balagha fī-th-thanā'.",
+          "ar": "مَنْ صُنِعَ إِلَيْهِ مَعْرُوفٌ فَقَالَ لِفَاعِلِهِ : جَزَاكَ اللَّهُ خَيْرًا ؛ فَقَدْ بَلَغَ فِي الثَّنَاءِ",
+          "source": "Sunan at-Tirmidhi n°2035"
+        }
+      ]
+    },
+    "maniere_invoquer": {
+      "title_fr": "L'Art et la Manière d'Invoquer Allah",
+      "title_ar": "آدَاب الدُّعَاء",
+      "verses": [
+        {
+          "fr": "Invoquez votre Seigneur en toute humilité et en secret. Certes, Il n'aime pas les transgresseurs.",
+          "ph": "Ud'ū Rabbakum taḍarru'an wa khufyah, innahū lā yuḥibbu-l-mu'tadīn.",
+          "ar": "ادْعُوا رَبَّكُمْ تَضَرُّعًا وَخُفْيَةً ۚ إِنَّهُ لَا يُحِبُّ الْمُعْتَدِينَ",
+          "source": "Coran, Sourate Al-A'raf 7:55"
+        },
+        {
+          "fr": "C'est Lui le Vivant. Pas de divinité digne d'adoration à part Lui. Invoquez-Le donc en Lui vouant un culte exclusif. Louange à Allah, Seigneur de l'univers !",
+          "ph": "Huwa-l-Ḥayyu lā ilāha illā Huwa fa-d'ūhu mukhliṣīna lahu-d-dīn, al-ḥamdu lillāhi Rabbi-l-'ālamīn.",
+          "ar": "هُوَ الْحَيُّ لَا إِلَٰهَ إِلَّا هُوَ فَادْعُوهُ مُخْلِصِينَ لَهُ الدِّينَ ۗ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ",
+          "source": "Coran, Sourate Ghafir 40:65"
+        },
+        {
+          "fr": "Invoquez-Le avec crainte et espoir, car la miséricorde d'Allah est proche des bienfaisants.",
+          "ph": "Wa-d'ūhu khawfan wa ṭama'ā, inna raḥmata-Llāhi qarībun mina-l-muḥsinīn.",
+          "ar": "وَادْعُوهُ خَوْفًا وَطَمَعًا ۚ إِنَّ رَحْمَتَ اللَّهِ قَرِيبٌ مِّنَ الْمُحْسِنِينَ",
+          "source": "Coran, Sourate Al-A'raf 7:56"
+        },
+        {
+          "fr": "Dis : 'Invoquez Allah, ou invoquez le Tout Miséricordieux. Quel que soit le nom par lequel vous L'invoquez, Il a les plus beaux noms...'",
+          "ph": "Quli-d'ū-Llāha awi-d'ū-r-Raḥmān, ayyam mā tad'ū fa-lahu-l-asmā'u-l-ḥusnā...",
+          "ar": "قُلِ ادْعُوا اللَّهَ أَوِ ادْعُوا الرَّحْمَٰنَ ۖ أَيًّا مَّا تَدْعُوا فَلَهُ الْأَسْمَاءُ الْحُسْنَىٰ",
+          "source": "Coran, Sourate Al-Isra 17:110"
+        },
+        {
+          "fr": "C'est à Allah qu'appartiennent les noms les plus beaux. Invoquez-Le par ces noms et laissez ceux qui profanent Ses noms...",
+          "ph": "Wa lillāhi-l-asmā'u-l-ḥusnā fa-d'ūhu bihā...",
+          "ar": "وَلِلَّهِ الْأَسْمَاءُ الْحُسْنَىٰ فَادْعُوهُ بِهَا ۖ وَذَرُوا الَّذِينَ يُلْحِدُونَ فِي أَسْمَائِهِ",
+          "source": "Coran, Sourate Al-A'raf 7:180"
+        },
+        {
+          "fr": "Ils concouraient au bien et Nous invoquaient par amour et par crainte. Et ils étaient humbles devant Nous.",
+          "ph": "Innahum kānū yusāri'ūna fī-l-khayrāti wa yad'ūnanā raghaban wa rahabā, wa kānū lanā khāshi'īn.",
+          "ar": "إِنَّهُمْ كَانُوا يُسَارِعُونَ فِي الْخَيْرَاتِ وَيَدْعُونَنَا رَغَبًا وَرَهَبًا ۖ وَكَانُوا لَنَا خَاشِعِينَ",
+          "source": "Coran, Sourate Al-Anbiya 21:90"
+        },
+        {
+          "fr": "Moïse dit : 'Seigneur, ouvre-moi ma poitrine, et facilite ma tâche...'",
+          "ph": "Qāla Rabbi-shraḥ lī ṣadrī, wa yassir lī amrī.",
+          "ar": "قَالَ رَبِّ اشْرَحْ لِي صَدْرِي . وَيَسِّرْ لِي أَمْرِي",
+          "source": "Coran, Sourate Taha 20:25-26"
+        },
+        {
+          "fr": "Et prosterne-toi et rapproche-toi.",
+          "ph": "Wa-sjud wa-qtarib.",
+          "ar": "وَاسْجُدْ وَاقْتَرِب",
+          "source": "Coran, Sourate Al-'Alaq 96:19"
+        },
+        {
+          "fr": "Leur flancs se détachent des lits, pour invoquer leur Seigneur, par crainte et espoir...",
+          "ph": "Tatajāfā junūbuhum 'ani-l-maḍāji'i yad'ūna Rabbahum khawfan wa ṭama'ā...",
+          "ar": "تَتَجَافَىٰ جُنُوبُهُمْ عَنِ الْمَضَاجِعِ يَدْعُونَ رَبَّهُمْ خَوْفًا وَطَمَعًا",
+          "source": "Coran, Sourate As-Sajdah 32:16"
+        },
+        {
+          "fr": "Et votre Seigneur dit : 'Invoquez-Moi, Je vous répondrai.'",
+          "ph": "Wa qāla Rabbukumu-d'ūnī astajib lakum.",
+          "ar": "وَقَالَ رَبُّكُمُ ادْعُونِي أَسْتَجِبْ لَكُمْ",
+          "source": "Coran, Sourate Ghafir 40:60"
+        }
+      ],
+      "hadiths": [
+        {
+          "fr": "Certes, l'invocation (ad-du'ā'), c'est cela l'adoration.",
+          "ph": "Inna-d-du'ā'a huwa-l-'ibādah.",
+          "ar": "إِنَّ الدُّعَاءَ هُوَ الْعِبَادَةُ",
+          "source": "Sunan at-Tirmidhi n°2969, Sunan Abi Dawud n°1479"
+        },
+        {
+          "fr": "Certes, votre Seigneur est Pudique et Généreux. Il a de la pudeur envers Son serviteur lorsque celui-ci lève les mains vers Lui, de les lui renvoyer vides et déçues.",
+          "ph": "Inna Rabbakum Ḥayyiyun Karīmun yastaḥyī min 'abdihi idhā rafa'a yadayhi ilayhi an yaruddahumā ṣifrā.",
+          "ar": "إِنَّ رَبَّكُمْ حَيِيٌّ كَرِيمٌ يَسْتَحْيِي مِنْ عَبْدِهِ إِذَا رَفَعَ يَدَيْهِ إِلَيْهِ أَنْ يَرُدَّهُمَا صِفْرًا",
+          "source": "Sunan Abi Dawud n°1488, Sunan at-Tirmidhi n°3556"
+        },
+        {
+          "fr": "Invoquez Allah en étant pleinement convaincus qu'Il vous exaucera, et sachez qu'Allah n'exauce pas l'invocation provenant d'un cœur distrait et inattentif.",
+          "ph": "Ud'ū-Llāha wa antum mūqinūna bi-l-ijābah, wa-'lamū anna-Llāha lā yastajību du'ā'an min qalbin ghāfilin lāhin.",
+          "ar": "ادْعُوا اللَّهَ وَأَنْتُمْ مُوقِنُونَ بِالْإِجَابَةِ وَاعْلَمُوا أَنَّ اللَّهَ لَا يَسْتَجِيبُ دُعَاءً مِنْ قَلْبٍ غَافِلٍ لَاهٍ",
+          "source": "Sunan at-Tirmidhi n°3479"
+        },
+        {
+          "fr": "L'un d'entre vous est exaucé tant qu'il ne se précipite pas en disant : 'J'ai invoqué mon Seigneur et Il ne m'a pas répondu.'",
+          "ph": "Yustajābu li-aḥadikum mā lam ya'jal, yaqūlu: da'awtu Rabbī fa-lam yastajib lī.",
+          "ar": "يُسْتَجَابُ لِأَحَدِكُمْ مَا لَمْ يَعْجَلْ يَقُولُ دَعَوْتُ رَبِّي فَلَمْ يَسْتَجِبْ لِي",
+          "source": "Sahih al-Bukhari n°6340, Sahih Muslim n°2735"
+        },
+        {
+          "fr": "Quand l'un de vous prie, qu'il commence par louer et glorifier son Seigneur, puis qu'il prie sur le Prophète, et qu'il invoque ensuite pour ce qu'il veut.",
+          "ph": "Idhā ṣallā aḥadukum fa-l-yabda' bi-taḥmīdi Rabbihi wa-th-thanā'i 'alayh, thumma yuṣallī 'alā-n-Nabiyy, thumma ya-d'ū ba'du bimā shā'.",
+          "ar": "إِذَا صَلَّى أَحَدُكُمْ فَلْيَبْدَأْ بِتَحْمِيدِ رَبِّهِ وَالثَّنَاءِ عَلَيْهِ ثُمَّ يُصَلِّي عَلَى النَّبِيِّ ثُمَّ يَدْعُو بَعْدُ بِمَا شَاءَ",
+          "source": "Sunan at-Tirmidhi n°3477, Sunan Abi Dawud n°1481"
+        },
+        {
+          "fr": "Que l'un de vous ne dise pas : 'Ô Allah, pardonne-moi si Tu veux. Ô Allah, fais-moi miséricorde si Tu veux.' Qu'il soit ferme et résolu dans sa demande, car nul ne peut contraindre Allah.",
+          "ph": "Lā yaqūlanna aḥadukumu-Llāhumma-ghfir lī in shi't... wa-l-ya'zimil-mas'alah.",
+          "ar": "لَا يَقُولَنَّ أَحَدُكُمُ اللَّهُمَّ اغْفِرْ لِي إِنْ شِئْتَ اللَّهُمَّ ارْحَمْنِي إِنْ شِئْتَ لِيَعْزِمِ الْمَسْأَلَةَ فَإِنَّهُ لَا مُكْرِهَ لَهُ",
+          "source": "Sahih al-Bukhari n°6339, Sahih Muslim n°2679"
+        },
+        {
+          "fr": "Il n'y a pas un musulman sur terre qui adresse une invocation à Allah sans qu'Allah ne l'exauce, ou n'écarte de lui un mal équivalent, tant qu'il ne demande pas un péché ou la rupture des liens de parenté.",
+          "ph": "Mā min muslimin 'alā-l-arḍi yad'ū-Llāha bi-da'watin illā ātāhu-Llāhu iyyāhā aw ṣarafa 'anhu mina-s-sū'i mithlahā...",
+          "ar": "مَا مِنْ مُسْلِمٍ عَلَى الْأَرْضِ يَدْعُو اللَّهَ بِدَعْوَةٍ إِلَّا آتَاهُ اللَّهُ إِيَّاهَا أَوْ صَرَفَ عَنْهُ مِنَ السُّوءِ مِثْلَهَا مَا لَمْ يَدْعُ بِإِثْمٍ أَوْ قَطِيعَةِ رَحِمٍ",
+          "source": "Sunan at-Tirmidhi n°3573"
+        },
+        {
+          "fr": "Le Prophète levait les mains dans ses invocations au point que l'on apercevait la blancheur de ses aisselles.",
+          "ph": "Kāna-n-Nabiyyu yarfa'u yadayhi fī-d-du'ā'i ḥattā yurā bayāḍu ibṭayh.",
+          "ar": "كَانَ النَّبِيُّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ يَرْفَعُ يَدَيْهِ فِي الدُّعَاءِ حَتَّى يُرَى بَيَاضُ إِبْطَيْهِ",
+          "source": "Sahih al-Bukhari n°6341"
+        },
+        {
+          "fr": "Il évoqua le cas de l'homme qui prolonge son voyage, les cheveux ébouriffés, couverts de poussière, tendant les mains vers le ciel en disant : 'Ô Seigneur ! Ô Seigneur !' alors que sa nourriture est illicite, sa boisson illicite, ses vêtements illicites... Comment son invocation pourrait-elle être exaucée ?",
+          "ph": "Yamaddu yadayhi ilā-s-samā'i: yā Rabbi, yā Rabb... wa maṭ'amuhū ḥarām... fa-annā yustajābu li-dhālik.",
+          "ar": "يَمُدُّ يَدَيْهِ إِلَى السَّمَاءِ يَا رَبِّ يَا رَبِّ، وَمَطْعَمُهُ حَرَامٌ، وَمَشْرَبُهُ حَرَامٌ، وَمَلْبَسُهُ حَرَامٌ، وَغُذِيَ بِالْحَرَامِ، فَأَنَّى يُسْتَجَابُ لِذَلِكَ",
+          "source": "Sahih Muslim n°1015"
+        },
+        {
+          "fr": "Lorsque le Prophète invoquait contre un peuple ou en faveur de quelqu'un, il commençait d'abord par s'inclure lui-même dans l'invocation.",
+          "ph": "Kāna Rasūlu-Llāhi idhā dhakara aḥadan fa-da'ā lahū bada'a bi-nafsih.",
+          "ar": "كَانَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ إِذَا ذَكَرَ أَحَدًا فَدَعَا لَهُ بَدَأَ بِنَفْسِهِ",
+          "source": "Sunan at-Tirmidhi n°3385"
+        }
+      ]
+    },
+    "glorification_grandeur": {
+      "title_fr": "La Glorification et la Grandeur",
+      "title_ar": "التَّسْبِيح وَالتَّكْبِير",
+      "verses": [
+        {
+          "fr": "Glorifie donc le nom de ton Seigneur, le Très Grand.",
+          "ph": "Fa-sabbiḥ bi-smi Rabbika-l-'Aẓīm.",
+          "ar": "فَسَبِّحْ بِاسْمِ رَبِّكَ الْعَظِيمِ",
+          "source": "Coran, Sourate Al-Waqi'ah 56:74"
+        },
+        {
+          "fr": "Il est Allah, le Créateur, le Novateur, le Formateur. A Lui les plus beaux noms. Tout ce qui est dans les cieux et la terre Le glorifie. Et c'est Lui le Puissant, le Sage.",
+          "ph": "Huwa-Llāhu-l-Khāliqu-l-Bāri'u-l-Muṣawwiru lahu-l-asmā'u-l-ḥusnā, yusabbiḥu lahū mā fī-s-samāwāti wa-l-arḍ...",
+          "ar": "هُوَ اللَّهُ الْخَالِقُ الْبَارِئُ الْمُصَوِّرُ ۖ لَهُ الْأَسْمَاءُ الْحُسْنَىٰ ۚ يُسَبِّحُ لَهُ مَا فِي السَّمَاوَاتِ وَالْأَرْضِ",
+          "source": "Coran, Sourate Al-Hashr 59:24"
+        },
+        {
+          "fr": "Gloire à Ton Seigneur, le Seigneur de la puissance, au-dessus de ce qu'ils décrivent !",
+          "ph": "Subḥāna Rabbika Rabbi-l-'izzati 'ammā yaṣifūn.",
+          "ar": "سُبْحَانَ رَبِّكَ رَبِّ الْعِزَّةِ عَمَّا يَصِفُونَ",
+          "source": "Coran, Sourate As-Saffat 37:180"
+        },
+        {
+          "fr": "Glorifie les louanges de ton Seigneur et sois de ceux qui se prosternent.",
+          "ph": "Fa-sabbiḥ bi-ḥamdi Rabbika wa kun mina-s-sājidīn.",
+          "ar": "فَسَبِّحْ بِحَمْدِ رَبِّكَ وَكُن مِّنَ السَّاجِدِينَ",
+          "source": "Coran, Sourate Al-Hijr 15:98"
+        },
+        {
+          "fr": "Lui, le Roi, le Saint, l'Apaisant, le Rassurant, le Prédominant, le Tout-Puissant, le Contraignant, le Fier. Gloire à Allah au-dessus de ce qu'ils Lui associent !",
+          "ph": "...Subḥāna-Llāhi 'ammā yushrikūn.",
+          "ar": "سُبْحَانَ اللَّهِ عَمَّا يُشْرِكُونَ",
+          "source": "Coran, Sourate Al-Hashr 59:23"
+        },
+        {
+          "fr": "Dis : 'Invoquez Allah, ou invoquez le Tout Miséricordieux. Quel que soit le nom par lequel vous L'invoquez, Il a les plus beaux noms.'",
+          "ph": "Quli-d'ū-Llāha awi-d'ū-r-Raḥmān, ayyam mā tad'ū fa-lahu-l-asmā'u-l-ḥusnā...",
+          "ar": "قُلِ ادْعُوا اللَّهَ أَوِ ادْعُوا الرَّحْمَٰنَ ۖ أَيًّا مَّا تَدْعُوا فَلَهُ الْأَسْمَاءُ الْحُسْنَىٰ",
+          "source": "Coran, Sourate Al-Isra 17:110"
+        },
+        {
+          "fr": "Et ils disent : 'Le Tout Miséricordieux s'est donné un enfant'. Gloire à Lui ! Mais ce sont plutôt des serviteurs honorés.",
+          "ph": "Wa qālū-ttakhadha-r-Raḥmānu waladā, Subḥānahu...",
+          "ar": "وَقَالُوا اتَّخَذَ الرَّحْمَٰنُ وَلَدًا ۗ سُبْحَانَهُ ۚ بَلْ عِبَادٌ مُّكْرَمُونَ",
+          "source": "Coran, Sourate Al-Anbiya 21:26"
+        },
+        {
+          "fr": "Tout ce qui est dans les cieux et sur la terre glorifie Allah, le Roi, le Pur, le Puissant, le Sage.",
+          "ph": "Yusabbiḥu lillāhi mā fī-s-samāwāti wa mā fī-l-arḍi-l-Maliki-l-Quddūsi-l-'Azīzi-l-Ḥakīm.",
+          "ar": "يُسَبِّحُ لِلَّهِ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ الْمَلِكِ الْقُدُّوسِ الْعَزِيزِ الْحَكِيمِ",
+          "source": "Coran, Sourate Al-Jumu'ah 62:1"
+        },
+        {
+          "fr": "Il est Allah, Celui en dehors de qui il n'y a pas d'autre divinité digne d'adoration, le Connaisseur de l'invisible et du visible.",
+          "ph": "Huwa-Llāhu-l-ladhī lā ilāha illā Huwa 'Ālimu-l-ghaybi wa-sh-shahādah.",
+          "ar": "هُوَ اللَّهُ الَّذِي لَا إِلَٰهَ إِلَّا هُوَ ۖ عَالِمُ الْغَيْبِ وَالشَّهَادَةِ",
+          "source": "Coran, Sourate Al-Hashr 59:22"
+        },
+        {
+          "fr": "Ne vois-tu pas qu'Allah est glorifié par tous ceux qui sont dans les cieux et la terre ?",
+          "ph": "Alam tara anna-Llāha yusabbiḥu lahū man fī-s-samāwāti wa-l-arḍ...",
+          "ar": "أَلَمْ تَرَ أَنَّ اللَّهَ يُسَبِّحُ لَهُ مَنْ فِي السَّمَاوَاتِ وَالْأَرْضِ",
+          "source": "Coran, Sourate An-Nur 24:41"
+        }
+      ],
+      "hadiths": [
+        {
+          "fr": "Celui qui dit 'SubḥānAllāh al-'Aẓīm wa bi-ḥamdih', un palmier lui est planté au Paradis.",
+          "ph": "Man qāla: Subḥāna-Llāhi-l-'Aẓīmi wa bi-ḥamdihī, ghuriṣat lahū nakhlatun fī-l-jannah.",
+          "ar": "مَنْ قَالَ سُبْحَانَ اللَّهِ الْعَظِيمِ وَبِحَمْدِهِ، غُرِسَتْ لَهُ نَخْلَةٌ فِي الْجَنَّةِ",
+          "source": "Sunan at-Tirmidhi n°3464"
+        },
+        {
+          "fr": "Est-ce que l'un de vous est incapable d'acquérir mille bonnes actions chaque jour ? (...) En proclamant cent glorifications (SubḥānAllāh).",
+          "ph": "Yusabbiḥu mi'ata tasbīḥatin, fa-yuktabu lahū alfu ḥasanatin.",
+          "ar": "يُسَبِّحُ مِائَةَ تَسْبِيحَةٍ فَيُكْتَبُ لَهُ أَلْفُ حَسَنَةٍ",
+          "source": "Sahih Muslim n°2698"
+        },
+        {
+          "fr": "Quiconque dit 'SubḥānAllāh wa bi-ḥamdih' cent fois par jour, ses péchés sont effacés.",
+          "ph": "Man qāla: Subḥāna-Llāhi wa bi-ḥamdihī mi'ata marrah, ḥuṭṭat khaṭāyāhu.",
+          "ar": "مَنْ قَالَ سُبْحَانَ اللَّهِ وَبِحَمْدِهِ مِائَةَ مَرَّةٍ حُطَّتْ خَطَايَاهُ",
+          "source": "Sahih al-Bukhari n°6405"
+        },
+        {
+          "fr": "Les paroles les plus aimées d'Allah sont au nombre de quatre : SubḥānAllāh, Al-ḥamdulillāh, Lā ilāha illa-Llāh, Allāhu Akbar.",
+          "ph": "Aḥabbu-l-kalāmi ilā-Llāhi arba'un: Subḥāna-Llāh, wa-l-ḥamdu lillāh, wa lā ilāha illa-Llāh, wa-Llāhu Akbar.",
+          "ar": "أَحَبُّ الْكَلَامِ إِلَى اللَّهِ أَرْبَعٌ : سُبْحَانَ اللَّهِ ، وَالْحَمْدُ لِلَّهِ ، وَلَا إِلَهَ إِلَّا اللَّهُ ، وَاللَّهُ أَكْبَرُ",
+          "source": "Sahih Muslim n°2137"
+        },
+        {
+          "fr": "Le Prophète a dit : 'Quelle parole est la plus aimée d'Allah ?' On répondit : 'Allah et Son messager savent mieux.' Il dit : 'C'est ce qu'Allah a choisi pour Ses anges : Subḥāna-Llāhi wa bi-ḥamdih'.",
+          "ph": "Inna aḥabba-l-kalāmi ilā-Llāh: Subḥāna-Llāhi wa bi-ḥamdih.",
+          "ar": "إِنَّ أَحَبَّ الْكَلَامِ إِلَى اللَّهِ سُبْحَانَ اللَّهِ وَبِحَمْدِهِ",
+          "source": "Sahih Muslim n°2731"
+        },
+        {
+          "fr": "Le Prophète a dit : 'Celui qui dit : SubḥānAllāhi wa bi-ḥamdih, 'adada khalqih... (autant de fois qu'il y a de créatures...), c'est la meilleure forme de glorification.'",
+          "ph": "Subḥāna-Llāhi wa bi-ḥamdih: 'adada khalqih, wa riḍā nafsih, wa zinata 'arshih, wa midāda kalimātih.",
+          "ar": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ عَدَدَ خَلْقِهِ وَرِضَا نَفْسِهِ وَزِنَةَ عَرْشِهِ وَمِدَادَ كَلِمَاتِهِ",
+          "source": "Sahih Muslim n°2726"
+        },
+        {
+          "fr": "L'invocation de Dhou-n-Noun (Jonas) lorsqu'il invoqua au fond des ténèbres : 'Lā ilāha illā Anta, Subḥānaka, innī kuntu mina-ẓ-ẓālimīn'. Aucun homme ne l'invoque sans qu'Allah ne l'exauce.",
+          "ph": "Lā ilāha illā Anta, Subḥānaka, innī kuntu mina-ẓ-ẓālimīn.",
+          "ar": "لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ",
+          "source": "Sunan at-Tirmidhi n°3505"
+        },
+        {
+          "fr": "Lorsque le Prophète s'inclinait (Ruku'), il disait : 'Subḥāna Rabbīya-l-'Aẓīm' (Gloire à mon Seigneur l'Immense).",
+          "ph": "Kāna yaqūlu fī rukū'ihi: Subḥāna Rabbīya-l-'Aẓīm.",
+          "ar": "كَانَ يَقُولُ فِي رُكُوعِهِ سُبْحَانَ رَبِّيَ الْعَظِيمِ",
+          "source": "Sahih Muslim n°772"
+        },
+        {
+          "fr": "Lorsque le Prophète se prosternait (Sujud), il disait : 'Subḥāna Rabbīya-l-A'lā' (Gloire à mon Seigneur le Très Haut).",
+          "ph": "Kāna yaqūlu fī sujūdihi: Subḥāna Rabbīya-l-A'lā.",
+          "ar": "كَانَ يَقُولُ فِي سُجُودِهِ سُبْحَانَ رَبِّيَ الْأَعْلَى",
+          "source": "Sunan at-Tirmidhi n°262"
+        },
+        {
+          "fr": "Le Prophète a dit : 'Celui qui dit : Lā ilāha illa-Llāh, Allāhu Akbar, SubḥānAllāh, Al-ḥamdulillāh, Lā ḥawla wa lā quwwata illā billāh, ses péchés sont effacés.'",
+          "ph": "Lā ilāha illa-Llāhu, wa-Llāhu Akbaru, wa Subḥāna-Llāhi, wa-l-ḥamdu lillāhi, wa lā ḥawla wa lā quwwata illā billāh.",
+          "ar": "لاَ إِلَهَ إِلاَّ اللَّهُ وَاللَّهُ أَكْبَرُ وَسُبْحَانَ اللَّهِ وَالْحَمْدُ لِلَّهِ وَلاَ حَوْلَ وَلاَ قُوَّةَ إِلاَّ بِاللَّهِ",
+          "source": "Sunan at-Tirmidhi n°3460"
+        }
+      ]
+    },
+    "salat_nabi": {
+      "title_fr": "La prière sur le Prophète ﷺ",
+      "title_ar": "الصَّلَاة عَلَى النَّبِيّ ﷺ",
+      "verses": [
+        {
+          "fr": "Certes, Allah et Ses Anges prient sur le Prophète ; ô vous qui croyez, priez sur lui et adressez-lui vos salutations de paix de la plus belle manière.",
+          "ph": "Inna-Llāha wa malā'ikatahū yuṣallūna 'alā-n-Nabiyy, yā ayyuhā-l-ladhīna āmanū ṣallū 'alayhi wa sallimū taslīmā.",
+          "ar": "إِنَّ اللَّهَ وَمَلَائِكَتَهُ يُصَلُّونَ عَلَى النَّبِيِّ ۚ يَا أَيُّهَا الَّذِينَ آمَنُوا صَلُّوا عَلَيْهِ وَسَلِّمُوا تَسْلِيمًا",
+          "source": "Coran, Sourate Al-Ahzab 33:56"
+        },
+        {
+          "fr": "Et Nous ne t'avons envoyé qu'en miséricorde pour l'univers.",
+          "ph": "Wa mā arsalnāka illā raḥmatan li-l-'ālamīn.",
+          "ar": "وَمَا أَرْسَلْنَاكَ إِلَّا رَحْمَةً لِّلْعَالَمِينَ",
+          "source": "Coran, Sourate Al-Anbiya 21:107"
+        },
+        {
+          "fr": "En effet, vous avez dans le Messager d'Allah un excellent modèle [à suivre], pour quiconque espère en Allah et au Jour dernier et invoque Allah fréquemment.",
+          "ph": "Laqad kāna lakum fī Rasūli-Llāhi uswatun ḥasanatun li-man kāna yarjū-Llāha wa-l-yawma-l-ākhira wa dhakara-Llāha kathīrā.",
+          "ar": "لَّقَدْ كَانَ لَكُمْ فِي رَسُولِ اللَّهِ أُسْوَةٌ حَسَنَةٌ لِّمَن كَانَ يَرْجُو اللَّهَ وَالْيَوْمَ الْآخِرَ وَذَكَرَ اللَّهَ كَثِيرًا",
+          "source": "Coran, Sourate Al-Ahzab 33:21"
+        },
+        {
+          "fr": "Dis : 'Si vous aimez vraiment Allah, suivez-moi, Allah vous aimera alors et vous pardonnera vos péchés. Allah est Pardonneur et Miséricordieux.'",
+          "ph": "Qul in kuntum tuḥibbūna-Llāha fa-ttabi'ūnī yuḥbibkumu-Llāhu wa yaghfir lakum dhunūbakum, wa-Llāhu Ghafūrun Raḥīm.",
+          "ar": "قُلْ إِن كُنتُمْ تُحِبُّونَ اللَّهَ فَاتَّبِعُونِي يُحْبِبْكُمُ اللَّهُ وَيَغْفِرْ لَكُمْ ذُنُوبَكُمْ ۗ وَاللَّهُ غَفُورٌ رَّحِيمٌ",
+          "source": "Coran, Sourate Ali 'Imran 3:31"
+        },
+        {
+          "fr": "Et tu es certes, d'un caractère éminent.",
+          "ph": "Wa innaka la-'alā khuluqin 'aẓīm.",
+          "ar": "وَإِنَّكَ لَعَلَىٰ خُلُقٍ عَظِيمٍ",
+          "source": "Coran, Sourate Al-Qalam 68:4"
+        },
+        {
+          "fr": "Et Nous avons élevé haut ta renommée.",
+          "ph": "Wa rafa'nā laka dhikrak.",
+          "ar": "وَرَفَعْنَا لَكَ ذِكْرَكَ",
+          "source": "Coran, Sourate Ash-Sharh 94:4"
+        },
+        {
+          "fr": "Quiconque obéit au Messager obéit certainement à Allah. Et quiconque se détoure... Nous ne t'avons pas envoyé à eux comme gardien.",
+          "ph": "Man yuṭi'i-r-Rasūla fa-qad aṭā'a-Llāh, wa man tawallā fa-mā arsalnāka 'alayhim ḥafīẓā.",
+          "ar": "مَّن يُطِعِ الرَّسُولَ فَقَدْ أَطَاعَ اللَّهَ ۖ وَمَن تَوَلَّىٰ فَمَا أَرْسَلْنَاكَ عَلَيْهِمْ حَفِيظًا",
+          "source": "Coran, Sourate An-Nisa 4:80"
+        },
+        {
+          "fr": "Ô Messager ! Transmets ce qui t'a été descendu de la part de ton Seigneur...",
+          "ph": "Yā ayyuhā-r-Rasūlu balligh mā unzila ilayka min Rabbik...",
+          "ar": "يَا أَيُّهَا الرَّسُولُ بَلِّغْ مَا أُنزِلَ إِلَيْكَ مِن رَّبِّكَ",
+          "source": "Coran, Sourate Al-Ma'idah 5:67"
+        },
+        {
+          "fr": "C'est Lui qui a envoyé Son messager avec la guidée et la religion de vérité, pour la faire triompher sur toute autre religion. Allah suffit comme témois.",
+          "ph": "Huwa-l-ladhī arsala Rasūlahū bi-l-hudā wa dīni-l-ḥaqqi li-yuẓhirahū 'alā-d-dīni kullih, wa kafā bi-Llāhi Shahīdā.",
+          "ar": "هُوَ الَّذِي أَرْسَلَ رَسُولَهُ بِالْهُدَىٰ وَدِينِ الْحَقِّ لِيُظْهِرَهُ عَلَى الدِّينِ كُلِّهِ ۚ وَكَفَىٰ بِاللَّهِ شَهِيدًا",
+          "source": "Coran, Sourate Al-Fath 48:28"
+        },
+        {
+          "fr": "Que ceux, donc, qui s'opposent à son commandement prennent garde qu'une épreuve ne les atteigne, ou que ne les frappe un châtiment douloureux.",
+          "ph": "Fa-l-yaḥdhari-l-ladhīna yukhālifūna 'an amrihī an tuṣībahum fitnatun aw yuṣībahum 'adhābun alīm.",
+          "ar": "فَلْيَحْذَرِ الَّذِينَ يُخَالِفُونَ عَنْ أَمْرِهِ أَنْ تُصِيبَهُمْ فِتْنَةٌ أَوْ يُصِيبَهُمْ عَذَابٌ أَلِيمٌ",
+          "source": "Coran, Sourate An-Nur 24:63"
+        }
+      ],
+      "hadiths": [
+        {
+          "fr": "Quiconque prie sur moi une seule fois, Allah prie sur lui dix fois en retour.",
+          "ph": "Man ṣallā 'alayya ṣalātan wāḥidatan ṣallā-Llāhu 'alayhi 'ashrā.",
+          "ar": "مَنْ صَلَّى عَلَيَّ صَلَاةً وَاحِدَةً صَلَّى اللَّهُ عَلَيْهِ عَشْرًا",
+          "source": "Sahih Muslim n°408"
+        },
+        {
+          "fr": "Les personnes les plus proches de moi le Jour de la Résurrection seront celles qui auront le plus prié sur moi.",
+          "ph": "Awlā-n-nāsi bī yawma-l-qiyāmati aktharuhum 'alayya ṣalāh.",
+          "ar": "أَوْلَى النَّاسِ بِي يَوْمَ الْقِيَامَةِ أَكْثَرُهُمْ عَلَيَّ صَلَاةً",
+          "source": "Sunan at-Tirmidhi n°484"
+        },
+        {
+          "fr": "Ubayy ibn Ka'b dit : 'Ô Messager d'Allah, je prie beaucoup sur toi. Combien de mon temps de prière dois-je t'accorder ?' Il dit : 'Ce que tu veux'. Je dis : 'Le quart ?' Il dit : 'Ce que tu veux, mais si tu augmentes, c'est mieux pour toi'. Je dis : 'La moitié ?' Il dit : 'Ce que tu veux, mais si tu augmentes, c'est mieux pour toi'. Je dis : 'Les deux tiers ?' Il dit : 'Ce que tu veux, mais si tu augmentes, c'est mieux pour toi'. Je dis : 'Je t'accorderai tout mon temps de prière'. Il dit : 'Tes soucis seront alors effacés et tes péchés te seront pardonnés.'",
+          "ph": "Idhan tukfā hamma-k, wa yughfar laka dhambu-k.",
+          "ar": "إِذًا تُكْفَى هَمَّكَ، وَيُغْفَرُ لَكَ ذَنْبُكَ",
+          "source": "Sunan at-Tirmidhi n°2457"
+        },
+        {
+          "fr": "Quiconque prie sur moi une prière sincère provenant de son cœur, Allah prie sur lui dix fois en retour, l'élève de dix degrés, lui inscrit dix bonnes actions et lui efface dix péchés.",
+          "ph": "Man ṣallā 'alayya min ummatī ṣalātan mukhliṣatan min qalbihi, ṣallā-Llāhu 'alayhi bihā 'ashra ṣalawāt, wa rafa'ahu bihā 'ashra darajāt, wa kataba lahū bihā 'ashra ḥasanāt, wa maḥā 'anhu bihā 'ashra sayyi'āt.",
+          "ar": "مَنْ صَلَّى عَلَيَّ مِنْ أُمَّتِي صَلَاةً مُخْلِصَةً مِنْ قَلْبِهِ، صَلَّى اللَّهُ عَلَيْهِ بِهَا عَشْرَ صَلَواتٍ، وَرَفَعَهُ بِهَا عَشْرَ دَرَجَاتٍ، وَكَتَبَ لَهُ بِهَا عَشْرَ حَسَنَاتٍ، وَمَحَا عَنْهُ بِهَا عَشْرَ سَيِّئَاتٍ",
+          "source": "Rapporté par An-Nasa'i dans Al-Kubra n°9807"
+        },
+        {
+          "fr": "Multipliez les prières sur moi le jour du vendredi et la nuit du vendredi, car quiconque prie sur moi une prière, Allah prie sur lui dix prières en retour.",
+          "ph": "Akthirū ‘alayya mina-ṣ-ṣalāti yawma-l-jummu‘ati wa laylata-l-jummu‘at, fa-man ṣallā ‘alayya ṣalātan ṣallā-Llāhu ‘alayhi ‘ashrā.",
+          "ar": "أَكْثِرُوا عَلَيَّ مِنَ الصَّلَاةِ يَوْمَ الْجُمُعَةِ وَلَيْلَةَ الْجُمُعَةِ، فَمَنْ صَلَّى عَلَيَّ صَلَاةً صَلَّى اللَّهُ عَلَيْهِ عَشْرًا",
+          "source": "Sunan Al-Bayhaqi n°5790"
+        },
+        {
+          "fr": "L'avare est celui auprès de qui mon nom est prononcé et qui ne prie pas sur moi.",
+          "ph": "Al-bakhīlu-l-ladhī dhukirtu 'indahu fa-lam yuṣalli 'alayya.",
+          "ar": "الْبَخِيلُ الَّذِي ذُكِرْتُ عِنْدَهُ فَلَمْ يُصَلِّ عَلَيَّ",
+          "source": "Sunan at-Tirmidhi n°3546"
+        },
+        {
+          "fr": "Ne faites pas de vos maisons des tombes, et ne faites pas de ma tombe un lieu de fête. Priez sur moi, car vos prières me parviennent où que vous soyez.",
+          "ph": "Wa ṣallū 'alayya fa-inna ṣalātakum tablughunī ḥaythu kuntum.",
+          "ar": "وَلَا تَجْعَلُوا قَبْرِي عِيدًا، وَصَلُّوا عَلَيَّ فَإِنَّ صَلَاتَكُمْ تَبْلُغُنِي حَيْثُ كُنْتُمْ",
+          "source": "Sunan Abi Dawud n°2042"
+        },
+        {
+          "fr": "Certes, Allah a des anges qui parcourent la terre afin de me transmettre le salam provenant de ma communauté.",
+          "ph": "Inna lillāhi malā'ikatan sayyāḥīna fī-l-arḍi yuballighūnī min ummatī-s-salām.",
+          "ar": "إِنَّ لِلَّهِ مَلَائِكَةً سَيَّاحِينَ فِي الْأَرْضِ يُبَلِّغُونِي مِنْ أُمَّتِي السَّلَامَ",
+          "source": "Sunan an-Nasa'i n°1282"
+        },
+        {
+          "fr": "Il n'y a pas un homme qui me salue sans qu'Allah ne me rende mon âme afin que je réponde à son salutation.",
+          "ph": "Mā min aḥadin yusallimu 'alayya illā radda-Llāhu 'alayya rūḥī ḥattā arudda 'alayhi-s-salām.",
+          "ar": "مَا مِنْ أَحَدٍ يُسَلِّمُ عَلَيَّ إِلَّا رَدَّ اللَّهُ عَلَيَّ رُوحِي حَتَّى أَرُدَّ عَلَيْهِ السَّلَامَ",
+          "source": "Sunan Abi Dawud n°2041"
+        },
+        {
+          "fr": "Un jour, le Messager d'Allah est venu avec un visage rayonnant de joie. Il a dit : 'Jibril est venu à moi et a dit : Ô Muhammad ! Ton Seigneur ne serait-Il pas satisfait si, pour chaque membre de ta communauté qui prie sur toi une fois, Je prie sur lui dix fois ?'",
+          "ph": "Amā yarḍāka yā Muḥammad an lā yuṣalliya 'alayka aḥadun min ummatika ṣalātan illā ṣallaytu 'alayhi 'ashrā...",
+          "ar": "أَمَا يَرْضَاكَ يَا مُحَمَّدُ أَنْ لَا يُصَلِّيَ عَلَيْكَ أَحَدٌ مِنْ أُمَّتِكَ صَلَاةً إِلَّا صَلَّيْتُ عَلَيْهِ عَشْرًا",
+          "source": "Sunan an-Nasa'i n°1283"
+        }
+      ]
+    }
+  }
+}
+</script>
+
+<script>
+/* ============================================================
+   LOGIQUE — les textes sont lus depuis la balise <script> ci-dessus.
+   Persistance localStorage · remise à zéro quotidienne ·
+   bascule automatique du vendredi (objectifs doublés à 00:00).
+   ============================================================ */
+(function(){
+  "use strict";
+  const STORE_KEY = "nur-ad-dhikr-v1";
+  let DATA = null, state = null, current = null, doorState = "menu", history = {};
+
+  const todayKey = () => {
+    const d = new Date();
+    return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+  };
+  const isFriday = () => new Date().getDay() === 5;
+  const goalOf = c => isFriday() ? c.fridayGoal : c.baseGoal;
+
+  function load(){
+    let prev = null;
+    try{ prev = JSON.parse(localStorage.getItem(STORE_KEY)); }catch(e){ prev = null; }
+    if(prev && prev.date !== todayKey()) archiveDay(prev.date, prev.counts || {}); // archive la veille avant remise à zéro
+    state = (prev && prev.date === todayKey()) ? prev : { date: todayKey(), counts:{} };
+  }
+  function save(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){} }
+  const countOf = id => state.counts[id] || 0;
+
+  function buzz(p){ if(navigator.vibrate){ try{ navigator.vibrate(p); }catch(e){} } }
+  const TAP_BUZZ = 28;
+  const DONE_SALVO = [40,55,40,55,40,55,40,55,40,55,40,55,40,55,40,55,40,55,40];
+
+  /* ---------- En-tête / dates ---------- */
+  function renderDates(){
+    const now = new Date();
+    document.getElementById("d-greg").textContent =
+      new Intl.DateTimeFormat("fr-FR",{weekday:"long",day:"numeric",month:"long"}).format(now);
+    let hij = "";
+    try{ hij = new Intl.DateTimeFormat("fr-FR-u-ca-islamic-umalqura",{day:"numeric",month:"long",year:"numeric"}).format(now)+" H."; }catch(e){}
+    document.getElementById("d-hijri").textContent = hij;
+    document.getElementById("friday").classList.toggle("on", isFriday());
+  }
+
+  /* ---------- Tableau de bord (les 7 compteurs) ---------- */
+  function renderDashboard(){
+    const list = document.getElementById("dash-list");
+    let total = 0, done = 0; list.innerHTML = "";
+    DATA.counters.forEach(c => {
+      const n = countOf(c.id), g = goalOf(c), pct = Math.min(100, g ? (n/g*100) : 0);
+      total += n; if(n >= g) done++;
+      const el = document.createElement("div");
+      el.className = "prog" + (n>=g ? " done":"");
+      el.innerHTML =
+        '<div class="prog-head"><span class="prog-name">'+c.name_fr+'</span><span class="prog-ar">'+c.name_ar+'</span></div>'+
+        '<div class="prog-count"><b>'+n.toLocaleString("fr-FR")+'</b> / '+g.toLocaleString("fr-FR")+(n>=g?' — accompli':'')+'</div>'+
+        '<div class="bar"><i style="width:'+pct+'%"></i></div>';
+      el.addEventListener("click", () => { selectCounter(c.id); switchView("counter"); });
+      list.appendChild(el);
+    });
+    document.getElementById("s-total").textContent = total.toLocaleString("fr-FR");
+    document.getElementById("s-done").textContent = done + " / " + DATA.counters.length;
+  }
+
+  /* ---------- Compteur (le misbaha) ---------- */
+  const RING_LEN = 2 * Math.PI * 54;
+  function renderPicker(){
+    const p = document.getElementById("picker"); p.innerHTML = "";
+    DATA.counters.forEach(c => {
+      const chip = document.createElement("button");
+      chip.className = "chip" + (c.id===current ? " sel":"");
+      chip.textContent = c.name_fr;
+      chip.addEventListener("click", () => selectCounter(c.id));
+      p.appendChild(chip);
+    });
+  }
+  function selectCounter(id){ current = id; renderPicker(); renderCounter(); }
+  function renderCounter(){
+    const c = DATA.counters.find(x => x.id===current) || DATA.counters[0];
+    const n = countOf(c.id), g = goalOf(c), reached = n>=g;
+    document.getElementById("c-ar").textContent = c.phrase_ar;
+    document.getElementById("c-ph").textContent = c.phrase_ph;
+    document.getElementById("c-count").textContent = n.toLocaleString("fr-FR");
+    document.getElementById("c-goal").textContent = g.toLocaleString("fr-FR");
+    const pct = g ? Math.min(1, n/g) : 0;
+    document.getElementById("ring").style.strokeDashoffset = (RING_LEN*(1-pct)).toFixed(2);
+    document.getElementById("glow").style.opacity = (0.15 + pct*0.85).toFixed(2);
+    document.getElementById("tap").classList.toggle("done", reached);
+    const hint = document.getElementById("hint");
+    if(reached){ hint.textContent = "Objectif atteint — qu'Allah l'agrée."; hint.classList.add("celebrate"); }
+    else{ hint.textContent = c.phrase_fr; hint.classList.remove("celebrate"); }
+  }
+  function increment(){
+    const c = DATA.counters.find(x => x.id===current);
+    const g = goalOf(c), n = countOf(c.id);
+    if(n >= g){ buzz(DONE_SALVO); flashBlock(); return; }
+    state.counts[c.id] = n + 1;
+    buzz(TAP_BUZZ);
+    if(state.counts[c.id] >= g) buzz(DONE_SALVO);
+    save(); renderCounter(); renderDashboard();
+  }
+  function undo(){
+    const c = DATA.counters.find(x => x.id===current);
+    if(countOf(c.id) > 0){ state.counts[c.id]--; save(); renderCounter(); renderDashboard(); }
+  }
+  function resetCurrent(){
+    const c = DATA.counters.find(x => x.id===current);
+    if(countOf(c.id)===0) return;
+    if(confirm("Réinitialiser le compteur « "+c.name_fr+" » ?")){
+      state.counts[c.id] = 0; save(); renderCounter(); renderDashboard();
+    }
+  }
+  function flashBlock(){
+    const hint = document.getElementById("hint"), prev = hint.textContent;
+    hint.textContent = "Objectif atteint — il est complet."; hint.classList.add("celebrate");
+    setTimeout(()=>{ hint.textContent = prev; }, 1400);
+  }
+
+  /* ---------- Portes de l'Exaucement : menu + détail ---------- */
+  function textCard(it){
+    let h = '<div class="card">';
+    if(it.note)   h += '<div class="note">'+it.note+'</div>';
+    if(it.ar)     h += '<div class="ar">'+it.ar+'</div>';
+    if(it.ph)     h += '<div class="ph">'+it.ph+'</div>';
+    if(it.fr)     h += '<div class="fr">'+it.fr+'</div>';
+    if(it.source) h += '<span class="src">'+it.source+'</span>';
+    return h + '</div>';
+  }
+  function porteCount(p){
+    if(p.source === "moments") return (DATA.invitation_moments||[]).length;
+    const cat = DATA.categories[p.source];
+    if(!cat) return 0;
+    return (cat.verses?cat.verses.length:0) + (cat.hadiths?cat.hadiths.length:0);
+  }
+  function renderDoorsMenu(){
+    document.getElementById("doors-eyebrow").textContent = "Les Portes du Rappel";
+    let h = '<div class="portes">';
+    DATA.portes.forEach(p => {
+      const n = porteCount(p), soon = n===0;
+      h += '<button class="porte'+(soon?' soon':'')+'" data-key="'+p.source+'">'+
+             '<span class="p-ic">'+p.icon+'</span>'+
+             '<span class="p-fr">'+p.fr+'</span>'+
+             '<span class="p-ar">'+p.ar+'</span>'+
+             '<span class="p-meta">'+(soon ? 'Bientôt' : n+' texte'+(n>1?'s':''))+'</span>'+
+           '</button>';
+    });
+    h += '</div>';
+    const body = document.getElementById("doors-body");
+    body.innerHTML = h;
+    body.querySelectorAll(".porte").forEach(b =>
+      b.addEventListener("click", () => { doorState = b.dataset.key; window.scrollTo(0,0); renderDoors(); }));
+  }
+  function renderPorteDetail(key){
+    const p = DATA.portes.find(x => x.source===key) || DATA.portes[0];
+    document.getElementById("doors-eyebrow").textContent = "Les Portes du Rappel";
+    let h = '<button class="back" id="back-btn">← Les Portes du Rappel</button>';
+    h += '<div class="detail-head"><div class="dh-ic">'+p.icon+'</div>'+
+         '<div class="dh-ar">'+p.ar+'</div><div class="dh-fr">'+p.fr+'</div><div class="dh-rule"></div></div>';
+
+    let inner = "";
+    if(p.source === "moments"){
+      const m = DATA.invitation_moments||[];
+      m.forEach(x => inner += '<div class="moment"><div class="mtitle">'+x.title+'</div>'+textCard(x)+'</div>');
+    } else {
+      const cat = DATA.categories[p.source];
+      if(cat){
+        if(cat.verses && cat.verses.length){ inner += '<div class="kind">Dans le Coran</div>'; cat.verses.forEach(v => inner += textCard(v)); }
+        if(cat.hadiths && cat.hadiths.length){ inner += '<div class="kind">Dans la Sunna</div>'; cat.hadiths.forEach(hd => inner += textCard(hd)); }
+      }
+    }
+    if(!inner){
+      inner = '<div class="soon-box"><span class="ar">إِنْ شَاءَ اللَّه</span>'+
+              'Cette Porte sera bientôt nourrie de ses textes, in shā\'a Llāh.</div>';
+    }
+    const body = document.getElementById("doors-body");
+    body.innerHTML = h + inner;
+    document.getElementById("back-btn").addEventListener("click", () => { doorState = "menu"; window.scrollTo(0,0); renderDoors(); });
+  }
+  function renderDoors(){
+    if(doorState === "menu") renderDoorsMenu();
+    else renderPorteDetail(doorState);
+  }
+
+  /* ---------- Navigation ---------- */
+  /* ---------- Rappels (notifications + modale) ---------- */
+  const REM_KEY = "nur-ad-dhikr-reminders-v1";
+  let reminders = [];
+
+  function loadReminders(){
+    try{ reminders = JSON.parse(localStorage.getItem(REM_KEY)) || []; }catch(e){ reminders = []; }
+    if(!Array.isArray(reminders)) reminders = [];
+  }
+  function saveReminders(){ try{ localStorage.setItem(REM_KEY, JSON.stringify(reminders)); }catch(e){} }
+  const nowHM = () => { const d=new Date(); return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0"); };
+
+  // Phrase arabe associée à un compteur portant ce libellé (sinon vide)
+  function arabicFor(label){
+    const c = DATA.counters.find(x => x.name_fr === label);
+    return c ? c.phrase_ar : "";
+  }
+
+  function fillRemTypes(){
+    let html = "";
+    DATA.counters.forEach(c => { html += '<option value="'+c.name_fr+'">'+c.name_fr+'</option>'; });
+    html += '<option value="__custom__">Personnalisé…</option>';
+    document.getElementById("rem-type").innerHTML = html;
+  }
+
+  function updateNotifBanner(){
+    const b = document.getElementById("notif-banner");
+    if(!("Notification" in window)){
+      b.innerHTML = '<span class="nb-txt">Les notifications du navigateur ne sont pas disponibles ici. Une alerte s\'affichera à l\'écran tant que l\'application reste ouverte.</span>';
+      return;
+    }
+    if(Notification.permission === "granted"){
+      b.innerHTML = '<span class="notif-on">✓ Notifications activées.</span>';
+    } else if(Notification.permission === "denied"){
+      b.innerHTML = '<span class="nb-txt">Notifications bloquées dans le navigateur. Une alerte s\'affichera à l\'écran tant que l\'application reste ouverte.</span>';
+    } else {
+      b.innerHTML = '<span class="nb-txt"><b>Activez les notifications</b> pour être prévenu même quand vous n\'êtes pas sur cet onglet.</span>'+
+                    '<button class="btn-gold" id="notif-enable">Activer</button>';
+      const btn = document.getElementById("notif-enable");
+      if(btn) btn.addEventListener("click", () => { try{ Notification.requestPermission().then(updateNotifBanner); }catch(e){ updateNotifBanner(); } });
+    }
+  }
+
+  function renderRemList(){
+    const list = document.getElementById("rem-list");
+    if(!reminders.length){ list.innerHTML = '<div class="rem-empty">Aucun rappel pour le moment.</div>'; return; }
+    const sorted = reminders.slice().sort((a,b) => a.time.localeCompare(b.time));
+    let h = "";
+    sorted.forEach(r => {
+      const ar = arabicFor(r.label);
+      h += '<div class="rem"><div class="rt">'+r.time+'</div>'+
+           '<div class="rl"><div class="rl-fr">'+r.label+'</div>'+(ar?'<div class="rl-ar">'+ar+'</div>':'')+'</div>'+
+           '<button class="rx" data-id="'+r.id+'" aria-label="Supprimer">✕</button></div>';
+    });
+    list.innerHTML = h;
+    list.querySelectorAll(".rx").forEach(b => b.addEventListener("click", () => deleteReminder(b.dataset.id)));
+  }
+
+  function addReminder(){
+    const time = document.getElementById("rem-time").value;
+    const type = document.getElementById("rem-type").value;
+    let label = type;
+    if(type === "__custom__"){
+      label = (document.getElementById("rem-custom").value || "").trim();
+      if(!label){ document.getElementById("rem-custom").focus(); return; }
+    }
+    if(!time){ document.getElementById("rem-time").focus(); return; }
+    reminders.push({ id: "r"+Date.now(), time: time, label: label, lastFired: "" });
+    saveReminders(); renderRemList();
+    document.getElementById("rem-custom").value = "";
+  }
+  function deleteReminder(id){
+    reminders = reminders.filter(r => r.id !== id);
+    saveReminders(); renderRemList();
+  }
+
+  function showModal(label){
+    document.getElementById("modal-fr").textContent = label;
+    document.getElementById("modal-ar").textContent = arabicFor(label);
+    document.getElementById("modal-ov").classList.add("on");
+  }
+  function checkReminders(){
+    const hm = nowHM(), stamp = todayKey()+" "+hm;
+    let changed = false;
+    reminders.forEach(r => {
+      if(r.time === hm && r.lastFired !== stamp){
+        r.lastFired = stamp; changed = true;
+        buzz(DONE_SALVO);
+        if(("Notification" in window) && Notification.permission === "granted"){
+          try{ new Notification("Nūr ad-Dhikr — نُور الذِّكْر", { body: "C'est l'heure : " + r.label }); }catch(e){ showModal(r.label); }
+        } else {
+          showModal(r.label);
+        }
+      }
+    });
+    if(changed) saveReminders();
+  }
+
+  /* ---------- Historique / Bilans ---------- */
+  const HIST_KEY = "nur-ad-dhikr-history-v1";
+  const ymd = d => d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+
+  function loadHistory(){
+    try{ history = JSON.parse(localStorage.getItem(HIST_KEY)) || {}; }catch(e){ history = {}; }
+    if(typeof history !== "object" || history === null || Array.isArray(history)) history = {};
+  }
+  function saveHistory(){
+    const cutoff = new Date(); cutoff.setDate(cutoff.getDate() - 400);   // conserve ~13 mois
+    const cut = ymd(cutoff);
+    Object.keys(history).forEach(d => { if(d < cut) delete history[d]; });
+    try{ localStorage.setItem(HIST_KEY, JSON.stringify(history)); }catch(e){}
+  }
+  function archiveDay(dateKey, counts){
+    if(!dateKey || !counts) return;
+    let sum = 0; for(const k in counts) sum += counts[k] || 0;
+    if(sum <= 0) return;                       // rien à archiver
+    const entry = history[dateKey] || { counts:{} };
+    for(const k in counts){ if(counts[k] > 0) entry.counts[k] = (entry.counts[k] || 0) + counts[k]; }
+    history[dateKey] = entry;
+    saveHistory();
+  }
+  function closeDay(){
+    let sum = 0; for(const k in state.counts) sum += state.counts[k] || 0;
+    if(sum <= 0){ alert("Aucun rappel compté aujourd'hui à enregistrer."); return; }
+    if(!confirm("Clôturer la journée et enregistrer le total dans l'historique ? Les compteurs repartiront de zéro.")) return;
+    archiveDay(todayKey(), state.counts);
+    state.counts = {}; save();
+    renderCounter(); renderDashboard();
+    if(document.getElementById("hist-start").value && document.getElementById("hist-end").value) renderBilan();
+    alert("Journée enregistrée dans l'historique.");
+  }
+  function setDefaultDates(){
+    const end = new Date(), start = new Date(); start.setDate(start.getDate() - 29);
+    const se = document.getElementById("hist-start"), ee = document.getElementById("hist-end");
+    if(!ee.value) ee.value = ymd(end);
+    if(!se.value) se.value = ymd(start);
+  }
+  function renderBilan(){
+    const out = document.getElementById("bilan-out");
+    let s = document.getElementById("hist-start").value, e = document.getElementById("hist-end").value;
+    if(!s || !e){ out.innerHTML = '<div class="rem-empty">Choisissez une date de début et une date de fin.</div>'; return; }
+    if(s > e){ const t = s; s = e; e = t; }
+    const totals = {}; DATA.counters.forEach(c => totals[c.id] = 0);
+    let days = 0, grand = 0;
+    Object.keys(history).forEach(d => {
+      if(d >= s && d <= e){
+        days++;
+        const cc = history[d].counts || {};
+        DATA.counters.forEach(c => { const v = cc[c.id] || 0; totals[c.id] += v; grand += v; });
+      }
+    });
+    let rows = "";
+    DATA.counters.forEach(c => {
+      rows += '<tr><td><div class="b-fr">'+c.name_fr+'</div><div class="b-ar">'+c.name_ar+'</div></td>'+
+              '<td class="val">'+totals[c.id].toLocaleString("fr-FR")+'</td></tr>';
+    });
+    out.innerHTML =
+      '<div class="bilan-wrap"><table class="bilan">'+
+        '<thead><tr><th>Dhikr</th><th class="val">Total</th></tr></thead>'+
+        '<tbody>'+rows+'</tbody>'+
+        '<tfoot><tr><td class="tf-lab">Total général</td><td class="val">'+grand.toLocaleString("fr-FR")+'</td></tr></tfoot>'+
+      '</table></div>'+
+      '<div class="bilan-meta">'+(days ? days+' jour'+(days>1?'s':'')+' enregistré'+(days>1?'s':'')+' sur la période.' : 'Aucune journée enregistrée sur cette période pour le moment.')+'</div>';
+  }
+
+  /* ---------- Navigation ---------- */
+  function switchView(name){
+    document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id==="view-"+name));
+    document.querySelectorAll(".tab").forEach(t => t.classList.toggle("sel", t.dataset.view===name));
+    if(name === "doors"){ doorState = "menu"; renderDoors(); }
+    if(name === "reminders"){ updateNotifBanner(); renderRemList(); }
+    if(name === "history"){ setDefaultDates(); renderBilan(); }
+    window.scrollTo(0,0);
+  }
+  document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => switchView(t.dataset.view)));
+
+  /* ---------- Démarrage ---------- */
+  function boot(){
+    DATA = JSON.parse(document.getElementById("dhikr-data").textContent);
+    loadHistory();
+    load();
+    current = DATA.counters[0].id;
+    document.getElementById("tap").addEventListener("click", increment);
+    document.getElementById("btn-undo").addEventListener("click", undo);
+    document.getElementById("btn-reset").addEventListener("click", resetCurrent);
+    renderDates(); renderPicker(); renderCounter(); renderDashboard(); renderDoors();
+
+    // Rappels
+    loadReminders();
+    fillRemTypes();
+    document.getElementById("rem-type").addEventListener("change", e => {
+      document.getElementById("rem-custom-row").style.display = (e.target.value === "__custom__") ? "grid" : "none";
+    });
+    document.getElementById("rem-add").addEventListener("click", addReminder);
+    document.getElementById("modal-close").addEventListener("click", () => document.getElementById("modal-ov").classList.remove("on"));
+    updateNotifBanner(); renderRemList();
+    checkReminders();
+    setInterval(checkReminders, 15000);
+
+    // Historique
+    document.getElementById("close-day").addEventListener("click", closeDay);
+    document.getElementById("calc-btn").addEventListener("click", renderBilan);
+    setDefaultDates(); renderBilan();
+
+    setInterval(() => {
+      if(state.date !== todayKey()) load();   // nouveau jour → archivage + remise à zéro
+      renderDates(); renderDashboard(); renderCounter();
+    }, 60000);
+  }
+  boot();
+})();
+</script>
+<script>
+/* Enregistrement du service worker (PWA) */
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("service-worker.js").catch(function () {});
+  });
+}
+</script>
+</body>
+</html>
